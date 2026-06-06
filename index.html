@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미래엔 Lesson 4 - 에듀케레 영수학원</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=EB+Garamond:ital@0;1&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a2744;--gold:#c8a84b;--navy2:#27406b;--bg:#f4f6fa;--line:#e2e6ee;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:#1f2733;line-height:1.7;}
+.sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--navy);color:#fff;overflow-y:auto;z-index:100;}
+.brand{padding:26px 22px 18px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brand .logo{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.brand .kr{font-size:22px;font-weight:900;margin-top:6px;}
+.brand .sub{font-size:12px;color:#aeb8cc;margin-top:8px;line-height:1.6;}
+.nav-title{padding:18px 22px 8px;font-size:12px;letter-spacing:1px;color:var(--gold);font-weight:700;}
+.plist{padding:0 14px 24px;}
+.pbtn{display:block;width:100%;text-align:left;background:transparent;border:none;color:#dfe5f0;font-family:inherit;font-size:14px;font-weight:500;padding:12px 16px;border-radius:10px;cursor:pointer;margin-bottom:4px;transition:.15s;line-height:1.45;}
+.pbtn:hover{background:rgba(255,255,255,.07);}
+.pbtn.active{background:var(--gold);color:var(--navy);font-weight:700;}
+.pbtn .pn{font-family:'Playfair Display',serif;font-weight:700;margin-right:8px;}
+.foot{padding:18px 22px 30px;font-size:11px;color:#8d99b3;border-top:1px solid rgba(255,255,255,.1);line-height:1.7;}
+.main{margin-left:280px;min-height:100vh;}
+.tabbar{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;padding:0 28px;z-index:50;box-shadow:0 2px 10px rgba(26,39,68,.05);}
+.tab{background:transparent;border:none;font-family:inherit;font-size:14px;font-weight:600;color:#6b7689;padding:16px 16px 13px;cursor:pointer;border-bottom:3px solid transparent;transition:.15s;}
+.tab:hover{color:var(--navy);}
+.tab.active{color:var(--navy);border-bottom-color:var(--gold);}
+.content{padding:34px 44px 80px;max-width:920px;}
+.passage-section{display:none;}
+.passage-section.show{display:block;}
+.tab-panel{display:none;animation:fade .25s ease;}
+.tab-panel.show{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.ptitle{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.phead{font-size:25px;font-weight:900;color:var(--navy);margin:4px 0 22px;line-height:1.3;}
+.shead{font-size:17px;font-weight:800;color:var(--navy);margin:30px 0 14px;padding-left:13px;border-left:5px solid var(--gold);}
+.fulltext{background:#fff;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:8px;padding:26px 30px;font-family:'EB Garamond',serif;font-size:17px;line-height:2;color:#23303f;}
+.fulltext p{margin-bottom:12px;}
+.sent{margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line);}
+.snum{display:inline-block;width:25px;height:25px;line-height:25px;text-align:center;background:var(--navy);color:#fff;border-radius:50%;font-size:13px;font-weight:700;margin-bottom:8px;}
+.ebox{background:#fff;border:1px solid #d7dce6;border-left:5px solid var(--gold);border-radius:6px;padding:13px 17px;font-family:'EB Garamond',serif;font-size:17px;line-height:1.7;color:#1f2b3a;margin-bottom:10px;}
+.slash{font-size:14px;color:#3a4862;background:#eef2f8;border-radius:6px;padding:9px 14px;margin-bottom:6px;}
+.slash b{color:var(--navy);}
+.ktr{font-size:14px;color:#384559;margin-bottom:10px;padding-left:3px;}
+.gram{background:#fffaf0;border:1px solid #f0e2bd;border-radius:6px;padding:11px 15px;font-size:13.5px;line-height:1.85;}
+.gram .gi{color:#9a7b1f;font-weight:700;}
+.gram .ge{color:#2e75b6;}
+.gram .gp{color:#b5651d;}
+.word{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:9px;}
+.word .w{font-family:'EB Garamond',serif;font-size:18px;font-weight:700;color:var(--navy);min-width:150px;}
+.word .pos{font-size:12px;background:var(--navy);color:#fff;border-radius:4px;padding:1px 8px;}
+.word .mean{font-size:14px;color:#23303f;flex:1;}
+.word .deriv{font-size:12.5px;color:#7a869c;width:100%;padding-top:3px;border-top:1px dashed var(--line);margin-top:4px;}
+.trbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px 28px;font-size:15.5px;line-height:2;color:#26313f;}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin-bottom:14px;}
+.tcard .lab{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;}
+.tcard .val{font-size:15.5px;color:#23303f;margin-top:5px;line-height:1.8;}
+.flow{display:flex;flex-direction:column;gap:8px;}
+.flow .step{background:#f3f6fb;border-left:4px solid var(--navy2);border-radius:6px;padding:11px 16px;font-size:14.5px;}
+.flow .step b{color:var(--navy);}
+.bgbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 24px;font-size:14.5px;line-height:1.95;color:#28313f;}
+.bgbox h4{color:var(--navy);font-size:15px;margin:14px 0 6px;}
+.bgbox h4:first-child{margin-top:0;}
+.quiz-q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:20px;}
+.q-tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--navy2);border-radius:5px;padding:3px 11px;margin-bottom:10px;}
+.q-text{font-size:15px;font-weight:600;color:#1f2733;margin-bottom:14px;line-height:1.75;}
+.q-text .en{font-family:'EB Garamond',serif;font-size:16px;}
+.opt{border:1.5px solid #dde2ec;border-radius:8px;padding:11px 16px;margin-bottom:9px;font-size:14.5px;cursor:pointer;transition:.15s;color:#2b3543;}
+.opt:hover{border-color:var(--navy2);background:#f7f9fc;}
+.opt.correct{border-color:#2e9c5a;background:#e8f7ee;color:#1d7a40;font-weight:600;}
+.opt.wrong{border-color:#d9534f;background:#fdeceb;color:#b53a36;font-weight:600;}
+.opt .en{font-family:'EB Garamond',serif;}
+.explain{display:none;margin-top:12px;padding:12px 16px;background:#eef4fb;border-left:4px solid var(--navy2);border-radius:6px;font-size:13.5px;color:#2b4163;line-height:1.7;}
+.reset-btn{margin-top:12px;background:transparent;border:1px solid #c9d1de;color:#6b7689;font-family:inherit;font-size:13px;border-radius:7px;padding:6px 14px;cursor:pointer;}
+.reset-btn:hover{background:#f0f3f8;color:var(--navy);}
+.written-q{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:20px 24px;margin-bottom:20px;}
+.cond{font-size:13px;color:#9a7b1f;background:#fffaf0;border-radius:6px;padding:8px 13px;margin:10px 0;}
+.answer-box{width:100%;min-height:90px;border:1.5px solid #dde2ec;border-radius:8px;padding:12px 14px;font-family:inherit;font-size:14.5px;line-height:1.8;color:#23303f;resize:vertical;}
+.answer-box:focus{outline:none;border-color:var(--navy2);}
+.model-btn{margin-top:11px;background:var(--navy);color:#fff;border:none;font-family:inherit;font-size:13px;font-weight:600;border-radius:7px;padding:8px 16px;cursor:pointer;}
+.model-btn:hover{background:var(--navy2);}
+.model-answer{display:none;margin-top:12px;padding:13px 17px;background:#e8f7ee;border-left:4px solid #2e9c5a;border-radius:6px;font-size:14px;color:#1d6e3c;line-height:1.8;}
+.hint{font-size:13px;color:#8893a6;margin:6px 0 16px;}
+@media(max-width:760px){.sidebar{position:static;width:100%;height:auto;}.main{margin-left:0;}.content{padding:24px 18px 70px;}.tabbar{padding:0 12px;}.tab{padding:13px 10px 11px;font-size:13px;}}
+</style>
+<script>
+function selectPassage(n){
+  var secs=document.querySelectorAll('.passage-section');
+  for(var i=0;i<secs.length;i++){secs[i].classList.remove('show');}
+  document.getElementById('passage-'+n).classList.add('show');
+  var btns=document.querySelectorAll('.pbtn');
+  for(var j=0;j<btns.length;j++){btns[j].classList.remove('active');}
+  document.getElementById('pbtn-'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+function selectTab(n,t){
+  var sec=document.getElementById('passage-'+n);
+  var panels=sec.querySelectorAll('.tab-panel');
+  for(var i=0;i<panels.length;i++){panels[i].classList.remove('show');}
+  document.getElementById('panel-'+n+'-'+t).classList.add('show');
+  var tabs=sec.querySelectorAll('.tab');
+  for(var j=0;j<tabs.length;j++){tabs[j].classList.remove('active');}
+  document.getElementById('tab-'+n+'-'+t).classList.add('active');
+}
+function pick(qid,el){
+  var q=document.getElementById(qid);
+  if(q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  if(el.getAttribute('data-correct')==='1'){el.classList.add('correct');}
+  else{
+    el.classList.add('wrong');
+    var opts=q.querySelectorAll('.opt');
+    for(var i=0;i<opts.length;i++){if(opts[i].getAttribute('data-correct')==='1'){opts[i].classList.add('correct');}}
+  }
+  var ex=document.getElementById(qid+'-ex');
+  if(ex){ex.style.display='block';}
+}
+function resetQ(qid){
+  var q=document.getElementById(qid);
+  q.removeAttribute('data-done');
+  var opts=q.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++){opts[i].classList.remove('correct','wrong');}
+  var ex=document.getElementById(qid+'-ex');
+  if(ex){ex.style.display='none';}
+}
+function toggleModel(id){
+  var m=document.getElementById(id);
+  m.style.display=(m.style.display==='block')?'none':'block';
+}
+</script>
+</head>
+<body>
+<div class="sidebar">
+  <div class="brand">
+    <div class="logo">EDUCERE</div>
+    <div class="kr">에듀케레 영수학원</div>
+    <div class="sub">미래엔 Lesson 4<br>Enchanting Trips down<br>the Romantic Road</div>
+  </div>
+  <div class="nav-title">지문 선택</div>
+  <div class="plist">
+    <button class="pbtn active" id="pbtn-1" onclick="selectPassage(1)"><span class="pn">01</span>도입 · Romantic Road 소개</button>
+    <button class="pbtn" id="pbtn-2" onclick="selectPassage(2)"><span class="pn">02</span>Würzburg</button>
+    <button class="pbtn" id="pbtn-3" onclick="selectPassage(3)"><span class="pn">03</span>The Mozart Festival</button>
+    <button class="pbtn" id="pbtn-4" onclick="selectPassage(4)"><span class="pn">04</span>Rothenburg</button>
+    <button class="pbtn" id="pbtn-5" onclick="selectPassage(5)"><span class="pn">05</span>Schneeball</button>
+    <button class="pbtn" id="pbtn-6" onclick="selectPassage(6)"><span class="pn">06</span>Füssen · Neuschwanstein</button>
+    <button class="pbtn" id="pbtn-7" onclick="selectPassage(7)"><span class="pn">07</span>결론 (Conclusion)</button>
+    <button class="pbtn" id="pbtn-8" onclick="selectPassage(8)"><span class="pn">08</span>Agritourism (추가 리딩)</button>
+  </div>
+  <div class="foot">경남 양산시 물금읍 바른학습관<br>Tel. 055-363-8010</div>
+</div>
+<div class="main">
+
+<!-- ===================== PASSAGE 1 ===================== -->
+<div class="passage-section show" id="passage-1">
+  <div class="tabbar">
+    <button class="tab active" id="tab-1-1" onclick="selectTab(1,1)">전문</button>
+    <button class="tab" id="tab-1-2" onclick="selectTab(1,2)">문장분석</button>
+    <button class="tab" id="tab-1-3" onclick="selectTab(1,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-1-4" onclick="selectTab(1,4)">전문해석</button>
+    <button class="tab" id="tab-1-5" onclick="selectTab(1,5)">주제와 요지</button>
+    <button class="tab" id="tab-1-6" onclick="selectTab(1,6)">배경지식</button>
+    <button class="tab" id="tab-1-7" onclick="selectTab(1,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 4 · Passage 01</div>
+  <div class="phead">Enchanting Trips down the Romantic Road &mdash; 도입</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-1-1">
+    <div class="fulltext">
+      <p>Are you looking for the perfect destination for romantic holidays? Then look no further than the Romantic Road in southern Germany. This trail is a favorite among tourists from all over the world. The history of the Romantic Road dates back to the Roman Empire, as it was originally built for trade and transportation. After being destroyed during World War II, the road and the surrounding cities were reconstructed. The result was the Romantic Road, which was derived from the name &ldquo;Roman Road.&rdquo; Today it attracts tons of visitors every year. I want to share with you three amazing spots I visited while on the Romantic Road.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-1-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">Are you looking for the perfect destination for romantic holidays?</div>
+      <div class="slash"><b>Are you looking for</b> the perfect destination / for romantic holidays?</div>
+      <div class="ktr">당신은 완벽한 여행지를 찾고 있는가 / 낭만적인 휴가를 위한?</div>
+      <div class="gram">
+        <span class="gi">&#9670; 현재진행 의문문</span> <span class="ge">&#9654; Are you looking for</span> <span class="gp">&#9733; look for '~을 찾다'</span><br>
+        <span class="gi">&#9670; 독자 주의 환기</span> <span class="ge">&#9654; Are you ~?</span> <span class="gp">&#9733; 글머리 질문으로 흥미 유발</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">Then look no further than the Romantic Road in southern Germany.</div>
+      <div class="slash">Then <b>look no further than</b> the Romantic Road / in southern Germany.</div>
+      <div class="ktr">그렇다면 로맨틱 가도보다 더 멀리 찾아볼 것 없다 / 독일 남부의.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 명령문</span> <span class="ge">&#9654; look no further</span> <span class="gp">&#9733; 동사원형으로 시작</span><br>
+        <span class="gi">&#9670; look no further than</span> <span class="ge">&#9654; than the Romantic Road</span> <span class="gp">&#9733; '~이면 충분하다'는 관용 표현</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">This trail is a favorite among tourists from all over the world.</div>
+      <div class="slash">This trail is <b>a favorite</b> / <b>among</b> tourists from all over the world.</div>
+      <div class="ktr">이 길은 매우 인기 있는 것이다 / 전 세계 관광객들 사이에서.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 명사 a favorite</span> <span class="ge">&#9654; is a favorite</span> <span class="gp">&#9733; '매우 좋아하는 것/사람'</span><br>
+        <span class="gi">&#9670; 전치사 among</span> <span class="ge">&#9654; among tourists</span> <span class="gp">&#9733; 셋 이상 '~사이에서'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">The history of the Romantic Road dates back to the Roman Empire, as it was originally built for trade and transportation.</div>
+      <div class="slash">The history of the Romantic Road <b>dates back to</b> the Roman Empire, / <b>as</b> it was originally built / for trade and transportation.</div>
+      <div class="ktr">로맨틱 가도의 역사는 로마 제국까지 거슬러 올라간다 / 왜냐하면 그것은 원래 지어졌기 때문에 / 무역과 운송을 위해.</div>
+      <div class="gram">
+        <span class="gi">&#9670; date back to</span> <span class="ge">&#9654; dates back to the Roman Empire</span> <span class="gp">&#9733; '~까지 거슬러 올라가다'</span><br>
+        <span class="gi">&#9670; 이유 접속사 as</span> <span class="ge">&#9654; as it was built</span> <span class="gp">&#9733; '~때문에'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">After being destroyed during World War II, the road and the surrounding cities were reconstructed.</div>
+      <div class="slash"><b>After being destroyed</b> during World War II, / the road and the surrounding cities <b>were reconstructed</b>.</div>
+      <div class="ktr">제2차 세계대전 중에 파괴된 후, / 그 길과 주변 도시들은 재건되었다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 전치사+동명사 수동</span> <span class="ge">&#9654; After being destroyed</span> <span class="gp">&#9733; '파괴된 후에'</span><br>
+        <span class="gi">&#9670; 현재분사 수식</span> <span class="ge">&#9654; surrounding cities</span> <span class="gp">&#9733; '주변의'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">The result was the Romantic Road, which was derived from the name &ldquo;Roman Road.&rdquo;</div>
+      <div class="slash">The result was the Romantic Road, / <b>which</b> was derived from the name &ldquo;Roman Road.&rdquo;</div>
+      <div class="ktr">그 결과가 로맨틱 가도였다 / 그것은 'Roman Road'라는 이름에서 유래했다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 계속적 관계대명사 which</span> <span class="ge">&#9654; , which was derived</span> <span class="gp">&#9733; 앞 명사 부연 설명</span><br>
+        <span class="gi">&#9670; be derived from</span> <span class="ge">&#9654; derived from the name</span> <span class="gp">&#9733; '~에서 유래하다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">Today it attracts tons of visitors every year.</div>
+      <div class="slash">Today it <b>attracts</b> <b>tons of</b> visitors / every year.</div>
+      <div class="ktr">오늘날 그것은 엄청나게 많은 방문객을 끌어모은다 / 매년.</div>
+      <div class="gram">
+        <span class="gi">&#9670; tons of</span> <span class="ge">&#9654; tons of visitors</span> <span class="gp">&#9733; '엄청나게 많은', 구어 표현</span><br>
+        <span class="gi">&#9670; 동사 attract</span> <span class="ge">&#9654; attracts visitors</span> <span class="gp">&#9733; '끌어모으다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">8</span>
+      <div class="ebox">I want to share with you three amazing spots I visited while on the Romantic Road.</div>
+      <div class="slash">I want to <b>share with you</b> three amazing spots / (that) I visited / <b>while on</b> the Romantic Road.</div>
+      <div class="ktr">나는 당신과 세 곳의 멋진 장소를 공유하고 싶다 / 내가 방문한 / 로맨틱 가도에 있는 동안.</div>
+      <div class="gram">
+        <span class="gi">&#9670; share A with B(어순)</span> <span class="ge">&#9654; share with you three spots</span> <span class="gp">&#9733; 목적어가 길어 with you 먼저</span><br>
+        <span class="gi">&#9670; 목적격 관계대명사 생략</span> <span class="ge">&#9654; spots (that) I visited</span> <span class="gp">&#9733; spots 뒤 that 생략</span><br>
+        <span class="gi">&#9670; 분사구문/부사절 축약</span> <span class="ge">&#9654; while (I was) on</span> <span class="gp">&#9733; while+전치사구</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-1-3">
+    <div class="word"><span class="w">destination</span><span class="pos">n.</span><span class="mean">목적지, 여행지</span><span class="deriv">destine (v.) 운명짓다</span></div>
+    <div class="word"><span class="w">trail</span><span class="pos">n.</span><span class="mean">길, 산책로</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">favorite</span><span class="pos">n.</span><span class="mean">매우 좋아하는 것</span><span class="deriv">favor (n.) 호의</span></div>
+    <div class="word"><span class="w">date back to</span><span class="pos">표현</span><span class="mean">~까지 거슬러 올라가다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">empire</span><span class="pos">n.</span><span class="mean">제국</span><span class="deriv">emperor (n.) 황제</span></div>
+    <div class="word"><span class="w">trade</span><span class="pos">n.</span><span class="mean">무역, 교역</span><span class="deriv">trader (n.) 상인</span></div>
+    <div class="word"><span class="w">transportation</span><span class="pos">n.</span><span class="mean">운송, 교통</span><span class="deriv">transport (v.) 운송하다</span></div>
+    <div class="word"><span class="w">destroy</span><span class="pos">v.</span><span class="mean">파괴하다</span><span class="deriv">destruction (n.) 파괴</span></div>
+    <div class="word"><span class="w">surrounding</span><span class="pos">adj.</span><span class="mean">주변의, 인근의</span><span class="deriv">surround (v.) 둘러싸다</span></div>
+    <div class="word"><span class="w">reconstruct</span><span class="pos">v.</span><span class="mean">재건하다, 복원하다</span><span class="deriv">reconstruction (n.) 재건</span></div>
+    <div class="word"><span class="w">be derived from</span><span class="pos">표현</span><span class="mean">~에서 유래하다</span><span class="deriv">derive (v.) 끌어내다</span></div>
+    <div class="word"><span class="w">attract</span><span class="pos">v.</span><span class="mean">끌어모으다, 매혹하다</span><span class="deriv">attraction (n.) 명소, 매력</span></div>
+    <div class="word"><span class="w">tons of</span><span class="pos">표현</span><span class="mean">엄청나게 많은</span><span class="deriv">&mdash;</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-1-4">
+    <div class="trbox">
+      낭만적인 휴가를 위한 완벽한 여행지를 찾고 있는가? 그렇다면 독일 남부의 로맨틱 가도(Romantic Road)보다 더 멀리 찾아볼 필요가 없다. 이 길은 전 세계 관광객들이 가장 좋아하는 곳 중 하나다. 로맨틱 가도의 역사는 로마 제국까지 거슬러 올라가는데, 원래 무역과 운송을 위해 만들어졌기 때문이다. 제2차 세계대전 중 파괴된 후, 그 길과 주변 도시들은 재건되었다. 그 결과가 바로 'Roman Road'라는 이름에서 유래한 로맨틱 가도이다. 오늘날 이 길은 매년 엄청나게 많은 방문객을 끌어모은다. 나는 로맨틱 가도를 여행하며 들렀던 멋진 세 곳을 여러분과 나누고 싶다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-1-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">독일 남부 로맨틱 가도의 유래와 매력 소개</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">로마 시대까지 거슬러 올라가는 로맨틱 가도는 전쟁 후 재건되어 오늘날 전 세계 관광객이 찾는 인기 여행지가 되었으며, 글쓴이가 세 곳의 명소를 소개하려 한다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; 낭만적 여행지를 찾는 독자에게 질문으로 흥미 유발</div>
+      <div class="step"><b>유래</b> &middot; 로마 제국의 교역로 → 'Roman Road' → 'Romantic Road'</div>
+      <div class="step"><b>현재</b> &middot; 전쟁 후 재건, 매년 많은 관광객이 찾는 명소</div>
+      <div class="step"><b>예고</b> &middot; 글쓴이가 방문한 세 곳의 명소를 소개 예고</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-1-6">
+    <div class="bgbox">
+      <h4>로맨틱 가도 (Romantische Straße)</h4>
+      독일 남부 뷔르츠부르크(Würzburg)에서 퓌센(Füssen)까지 약 350km를 잇는 관광 가도다. 중세 도시, 성곽, 알프스 풍경이 이어져 독일에서 가장 인기 있는 여행 코스 중 하나로 꼽힌다.
+      <h4>이름의 유래</h4>
+      'Romantic Road'의 'Romantic'은 사랑의 의미가 아니라 'Roman(로마의)'에서 비롯되었다는 설이 있다. 이 길의 일부가 고대 로마의 교역로였기 때문이다. 제2차 세계대전 이후 관광 활성화를 위해 1950년대에 이 이름으로 홍보되기 시작했다.
+      <h4>여행기(travel essay) 장르</h4>
+      본문은 글쓴이가 직접 다녀온 경험을 독자에게 권유하듯 들려주는 여행기다. 독자에게 말을 거는 의문문·명령문, 1인칭 시점이 자주 쓰인다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-1-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p1q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q1',this)">① 로마 제국의 도로 건설 기술</div>
+      <div class="opt" data-correct="1" onclick="pick('p1q1',this)">② 독일 로맨틱 가도의 유래와 여행지로서의 매력</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q1',this)">③ 제2차 세계대전이 유럽에 끼친 피해</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q1',this)">④ 낭만적인 휴가를 보내는 다양한 방법</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q1',this)">⑤ 관광 산업이 지역 경제에 미치는 영향</div>
+      <div class="explain" id="p1q1-ex">▶ 로맨틱 가도의 역사적 유래와 인기, 그리고 명소 소개 예고가 중심이다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p1q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">The result was the Romantic Road, which was ______ from the name &ldquo;Roman Road.&rdquo;</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q2',this)">① <span class="en">separated</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p1q2',this)">② <span class="en">derived</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q2',this)">③ <span class="en">protected</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q2',this)">④ <span class="en">removed</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q2',this)">⑤ <span class="en">hidden</span></div>
+      <div class="explain" id="p1q2-ex">▶ 이름이 'Roman Road'에서 '유래했다'는 흐름이므로 be derived from. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p1q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">After ①<u>being destroyed</u> during World War II, the road and the surrounding cities ②were ③reconstructed, ④which ⑤attract tons of visitors today.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q3',this)">① <span class="en">being destroyed</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q3',this)">② <span class="en">were</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q3',this)">③ <span class="en">reconstructed</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q3',this)">④ <span class="en">which</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p1q3',this)">⑤ <span class="en">attract</span></div>
+      <div class="explain" id="p1q3-ex">▶ 계속적 용법 which의 선행사가 단수(the road/the result)이고 today와 호응하므로 attract → attracts. 정답 ⑤</div>
+      <button class="reset-btn" onclick="resetQ('p1q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q4',this)">① 로맨틱 가도는 독일 남부에 있다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q4',this)">② 이 길의 역사는 로마 제국까지 거슬러 올라간다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q4',this)">③ 원래 무역과 운송을 위해 만들어졌다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p1q4',this)">④ 제2차 세계대전 중에도 전혀 손상되지 않았다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q4',this)">⑤ 글쓴이는 세 곳의 명소를 소개하려 한다.</div>
+      <div class="explain" id="p1q4-ex">▶ 본문은 전쟁 중 '파괴된 후 재건되었다'고 했다. ④는 반대. 정답 ④</div>
+      <button class="reset-btn" onclick="resetQ('p1q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">This trail is a favorite among tourists from all over the world.</span><br>
+      (A) <span class="en">After being destroyed during World War II, the road and the cities were reconstructed.</span><br>
+      (B) <span class="en">The history of the Romantic Road dates back to the Roman Empire.</span><br>
+      (C) <span class="en">The result was the Romantic Road, derived from the name &ldquo;Roman Road.&rdquo;</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p1q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p1q5-ex">▶ 기원(B) → 전쟁 후 재건(A) → 그 결과 'Romantic Road'(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p1q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">The Romantic Road, whose history ______(1)______ back to the Roman Empire, was ______(2)______ after World War II and now attracts many visitors.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p1w1')">모범답안 보기</button>
+      <div class="model-answer" id="p1w1">▶ (1) dates &nbsp;/&nbsp; (2) reconstructed</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 'Romantic Road'라는 이름이 어디에서 유래했는지 우리말로 쓰시오.</div>
+      <div class="cond">조건: 본문 내용을 근거로 한 문장으로 쓸 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p1w2')">모범답안 보기</button>
+      <div class="model-answer" id="p1w2">▶ 이 길이 원래 로마 제국의 교역·운송로였기 때문에 'Roman Road(로마의 길)'라 불렸고, 그 이름에서 'Romantic Road'가 유래했다.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-1 -->
+
+<!-- ===================== PASSAGE 2 ===================== -->
+<div class="passage-section" id="passage-2">
+  <div class="tabbar">
+    <button class="tab active" id="tab-2-1" onclick="selectTab(2,1)">전문</button>
+    <button class="tab" id="tab-2-2" onclick="selectTab(2,2)">문장분석</button>
+    <button class="tab" id="tab-2-3" onclick="selectTab(2,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-2-4" onclick="selectTab(2,4)">전문해석</button>
+    <button class="tab" id="tab-2-5" onclick="selectTab(2,5)">주제와 요지</button>
+    <button class="tab" id="tab-2-6" onclick="selectTab(2,6)">배경지식</button>
+    <button class="tab" id="tab-2-7" onclick="selectTab(2,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 4 · Passage 02</div>
+  <div class="phead">Würzburg &mdash; a Baroque Town in the Heart of Germany</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-2-1">
+    <div class="fulltext">
+      <p>&ldquo;If I could choose my place of birth, I would consider Würzburg,&rdquo; wrote the renowned author Hermann Hesse. It&rsquo;s easy to see why after taking a stroll around the charming, medieval town. Upon arrival, the two towers of St. Kilian Cathedral welcome you. And within a five-minute walk of the towers, the Würzburg Residence, a UNESCO World Heritage Site, will be on full display with Court Gardens and Residence Square. This beautiful palace was built by the most prominent architects and artists of the 18th century from Austria, France, Italy, and Germany. But the beauty of the city doesn&rsquo;t stop there. For a more relaxing experience, take a stroll along the banks of the Main and watch the sun set behind the skyline. It&rsquo;s an excellent photo spot, so I took some during the sunset.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-2-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">&ldquo;If I could choose my place of birth, I would consider Würzburg,&rdquo; wrote the renowned author Hermann Hesse.</div>
+      <div class="slash">&ldquo;<b>If</b> I could choose my place of birth, / I <b>would consider</b> Würzburg,&rdquo; / wrote the renowned author Hermann Hesse.</div>
+      <div class="ktr">"만약 내가 태어날 곳을 고를 수 있다면, / 나는 뷔르츠부르크를 고려할 것이다,"라고 / 저명한 작가 헤르만 헤세는 썼다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 가정법 과거</span> <span class="ge">&#9654; If I could choose, I would consider</span> <span class="gp">&#9733; 현재 사실의 반대 가정</span><br>
+        <span class="gi">&#9670; 인용문+도치</span> <span class="ge">&#9654; &ldquo;...,&rdquo; wrote the author</span> <span class="gp">&#9733; 직접인용 뒤 주어·동사 도치</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">It&rsquo;s easy to see why after taking a stroll around the charming, medieval town.</div>
+      <div class="slash"><b>It&rsquo;s</b> easy <b>to see</b> why / <b>after taking</b> a stroll around the charming, medieval town.</div>
+      <div class="ktr">그 이유를 알기는 쉽다 / 매력적인 중세 도시를 거닐어 본 후에는.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 가주어 It ~ to부정사</span> <span class="ge">&#9654; It&rsquo;s easy to see</span> <span class="gp">&#9733; to see가 진주어</span><br>
+        <span class="gi">&#9670; 전치사+동명사</span> <span class="ge">&#9654; after taking a stroll</span> <span class="gp">&#9733; take a stroll '거닐다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">Upon arrival, the two towers of St. Kilian Cathedral welcome you.</div>
+      <div class="slash"><b>Upon arrival</b>, / the two towers of St. Kilian Cathedral / welcome you.</div>
+      <div class="ktr">도착하자마자, / 성 킬리안 대성당의 두 탑이 / 당신을 맞이한다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; Upon+명사</span> <span class="ge">&#9654; Upon arrival</span> <span class="gp">&#9733; '~하자마자', = On arrival</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">And within a five-minute walk of the towers, the Würzburg Residence, a UNESCO World Heritage Site, will be on full display with Court Gardens and Residence Square.</div>
+      <div class="slash">And <b>within a five-minute walk</b> of the towers, / the Würzburg Residence, <b>a UNESCO World Heritage Site</b>, / will be <b>on full display</b> / with Court Gardens and Residence Square.</div>
+      <div class="ktr">그리고 탑에서 도보 5분 거리 안에, / 유네스코 세계유산인 뷔르츠부르크 레지덴츠가 / 온전히 모습을 드러낼 것이다 / 궁정 정원과 레지덴츠 광장과 함께.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 하이픈 복합형용사</span> <span class="ge">&#9654; a five-minute walk</span> <span class="gp">&#9733; minute 단수 주의</span><br>
+        <span class="gi">&#9670; 동격 콤마</span> <span class="ge">&#9654; the Residence, a ... Site,</span> <span class="gp">&#9733; 명사 부연</span><br>
+        <span class="gi">&#9670; on display</span> <span class="ge">&#9654; on full display</span> <span class="gp">&#9733; '전시/공개되어'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">This beautiful palace was built by the most prominent architects and artists of the 18th century from Austria, France, Italy, and Germany.</div>
+      <div class="slash">This beautiful palace <b>was built by</b> the most prominent architects and artists / of the 18th century / from Austria, France, Italy, and Germany.</div>
+      <div class="ktr">이 아름다운 궁전은 가장 저명한 건축가와 예술가들에 의해 지어졌다 / 18세기의 / 오스트리아, 프랑스, 이탈리아, 독일 출신의.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 수동태+by</span> <span class="ge">&#9654; was built by ... architects</span> <span class="gp">&#9733; 행위자 by</span><br>
+        <span class="gi">&#9670; 최상급</span> <span class="ge">&#9654; the most prominent</span> <span class="gp">&#9733; '가장 저명한'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">But the beauty of the city doesn&rsquo;t stop there.</div>
+      <div class="slash"><b>But</b> the beauty of the city / <b>doesn&rsquo;t stop there</b>.</div>
+      <div class="ktr">하지만 그 도시의 아름다움은 / 거기서 멈추지 않는다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 역접 But</span> <span class="ge">&#9654; But the beauty ...</span> <span class="gp">&#9733; 더 많은 볼거리로 전환</span><br>
+        <span class="gi">&#9670; 비유적 표현</span> <span class="ge">&#9654; doesn&rsquo;t stop there</span> <span class="gp">&#9733; '거기서 끝나지 않다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">For a more relaxing experience, take a stroll along the banks of the Main and watch the sun set behind the skyline.</div>
+      <div class="slash">For a more relaxing experience, / <b>take a stroll</b> along the banks of the Main / and <b>watch the sun set</b> behind the skyline.</div>
+      <div class="ktr">더 여유로운 경험을 원한다면, / 마인강 강둑을 따라 거닐어 보라 / 그리고 스카이라인 너머로 해가 지는 것을 보라.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 명령문 병렬</span> <span class="ge">&#9654; take ... and watch ...</span> <span class="gp">&#9733; 동사원형 두 개</span><br>
+        <span class="gi">&#9670; 지각동사+원형부정사</span> <span class="ge">&#9654; watch the sun set</span> <span class="gp">&#9733; watch O do</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">8</span>
+      <div class="ebox">It&rsquo;s an excellent photo spot, so I took some during the sunset.</div>
+      <div class="slash">It&rsquo;s an excellent photo spot, / <b>so</b> I took some / during the sunset.</div>
+      <div class="ktr">그곳은 훌륭한 사진 촬영 장소다 / 그래서 나는 몇 장을 찍었다 / 일몰 동안.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 결과 접속사 so</span> <span class="ge">&#9654; so I took some</span> <span class="gp">&#9733; '그래서'</span><br>
+        <span class="gi">&#9670; 부정대명사 some</span> <span class="ge">&#9654; took some (photos)</span> <span class="gp">&#9733; some = some photos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-2-3">
+    <div class="word"><span class="w">renowned</span><span class="pos">adj.</span><span class="mean">저명한, 유명한</span><span class="deriv">renown (n.) 명성</span></div>
+    <div class="word"><span class="w">stroll</span><span class="pos">n./v.</span><span class="mean">거닐기; 거닐다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">charming</span><span class="pos">adj.</span><span class="mean">매력적인</span><span class="deriv">charm (n.) 매력</span></div>
+    <div class="word"><span class="w">medieval</span><span class="pos">adj.</span><span class="mean">중세의</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">cathedral</span><span class="pos">n.</span><span class="mean">대성당</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">arrival</span><span class="pos">n.</span><span class="mean">도착</span><span class="deriv">arrive (v.) 도착하다</span></div>
+    <div class="word"><span class="w">heritage</span><span class="pos">n.</span><span class="mean">유산</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">on display</span><span class="pos">표현</span><span class="mean">전시된, 드러나 있는</span><span class="deriv">display (n./v.) 전시</span></div>
+    <div class="word"><span class="w">palace</span><span class="pos">n.</span><span class="mean">궁전</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">prominent</span><span class="pos">adj.</span><span class="mean">저명한, 두드러진</span><span class="deriv">prominence (n.) 명성</span></div>
+    <div class="word"><span class="w">architect</span><span class="pos">n.</span><span class="mean">건축가</span><span class="deriv">architecture (n.) 건축</span></div>
+    <div class="word"><span class="w">bank</span><span class="pos">n.</span><span class="mean">(강) 둑, 기슭</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">skyline</span><span class="pos">n.</span><span class="mean">스카이라인, 하늘과 맞닿은 윤곽</span><span class="deriv">&mdash;</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-2-4">
+    <div class="trbox">
+      "만약 내가 태어날 곳을 고를 수 있다면, 나는 뷔르츠부르크를 떠올릴 것이다."라고 저명한 작가 헤르만 헤세는 썼다. 매력적인 중세 도시를 한 바퀴 거닐어 보면 그 이유를 알기는 어렵지 않다. 도착하자마자 성 킬리안 대성당의 두 탑이 당신을 맞이한다. 그리고 그 탑에서 도보 5분 거리 안에, 유네스코 세계유산인 뷔르츠부르크 레지덴츠가 궁정 정원과 레지덴츠 광장과 함께 그 위용을 온전히 드러낸다. 이 아름다운 궁전은 오스트리아, 프랑스, 이탈리아, 독일 출신의 18세기 가장 저명한 건축가와 예술가들이 지었다. 그러나 이 도시의 아름다움은 거기서 끝나지 않는다. 좀 더 여유로운 경험을 원한다면, 마인강 강둑을 따라 거닐며 스카이라인 너머로 해가 지는 모습을 바라보라. 그곳은 훌륭한 사진 촬영 장소여서, 나도 일몰 때 몇 장을 찍었다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-2-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">로맨틱 가도의 첫 명소 뷔르츠부르크의 역사적·예술적 매력</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">중세 도시 뷔르츠부르크는 헤세가 극찬한 곳으로, 성 킬리안 대성당과 유네스코 세계유산 레지덴츠, 마인강 일몰까지 다양한 볼거리를 갖춘 매력적인 여행지다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; 헤세의 인용으로 도시의 매력 부각</div>
+      <div class="step"><b>명소1</b> &middot; 성 킬리안 대성당의 두 탑</div>
+      <div class="step"><b>명소2</b> &middot; 유네스코 세계유산 뷔르츠부르크 레지덴츠</div>
+      <div class="step"><b>마무리</b> &middot; 마인강 강둑의 일몰 — 사진 명소 추천</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-2-6">
+    <div class="bgbox">
+      <h4>뷔르츠부르크(Würzburg)</h4>
+      독일 바이에른주 북부, 마인(Main)강을 끼고 있는 도시로 로맨틱 가도의 출발점이다. 바로크 건축과 와인 산지로 유명하다.
+      <h4>뷔르츠부르크 레지덴츠(Residence)</h4>
+      18세기 바로크 양식의 대표적 궁전으로 1981년 유네스코 세계유산으로 등재되었다. 거대한 천장 프레스코화로 잘 알려져 있다. 본문에서 'a UNESCO World Heritage Site'로 소개된다.
+      <h4>헤르만 헤세(Hermann Hesse)</h4>
+      『데미안』, 『싯다르타』로 유명한 독일계 작가이자 노벨문학상 수상자. 본문 첫 문장의 인용은 도시의 매력을 권위 있게 부각하는 장치다.
+      <h4>바로크(Baroque)</h4>
+      17~18세기 유럽의 화려하고 역동적인 예술 양식. 곡선, 장식, 빛과 그림자의 극적 대비가 특징이다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-2-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p2q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q1',this)">① 헤르만 헤세의 문학 세계</div>
+      <div class="opt" data-correct="1" onclick="pick('p2q1',this)">② 중세 도시 뷔르츠부르크의 다양한 볼거리와 매력</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q1',this)">③ 바로크 건축의 발전 과정</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q1',this)">④ 유네스코 세계유산의 선정 기준</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q1',this)">⑤ 마인강의 생태 환경</div>
+      <div class="explain" id="p2q1-ex">▶ 대성당, 레지덴츠, 강변 일몰 등 뷔르츠부르크의 볼거리를 소개한다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p2q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">But the beauty of the city doesn&rsquo;t ______ there.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q2',this)">① <span class="en">begin</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p2q2',this)">② <span class="en">stop</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q2',this)">③ <span class="en">arrive</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q2',this)">④ <span class="en">hide</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q2',this)">⑤ <span class="en">cost</span></div>
+      <div class="explain" id="p2q2-ex">▶ 뒤에 더 많은 볼거리(강변 일몰)가 이어지므로 '거기서 멈추지 않는다'. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p2q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">For a more relaxing experience, ①take a stroll along the banks of the Main and ②watch the sun ③<u>to set</u> behind the skyline; ④it&rsquo;s an excellent spot, ⑤so I took some.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q3',this)">① <span class="en">take</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q3',this)">② <span class="en">watch</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p2q3',this)">③ <span class="en">to set</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q3',this)">④ <span class="en">it&rsquo;s</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q3',this)">⑤ <span class="en">so</span></div>
+      <div class="explain" id="p2q3-ex">▶ 지각동사 watch는 목적격보어로 원형부정사를 취하므로 to set → set. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p2q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q4',this)">① 헤세는 태어날 곳으로 뷔르츠부르크를 떠올렸다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q4',this)">② 도착하면 성 킬리안 대성당의 두 탑이 맞이한다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q4',this)">③ 레지덴츠는 유네스코 세계유산이다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p2q4',this)">④ 레지덴츠는 19세기 독일 건축가들만으로 지어졌다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q4',this)">⑤ 마인강 강변은 일몰 사진 명소다.</div>
+      <div class="explain" id="p2q4-ex">▶ 본문은 '18세기', '오스트리아·프랑스·이탈리아·독일' 출신 예술가들이 지었다고 했다. 정답 ④</div>
+      <button class="reset-btn" onclick="resetQ('p2q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">Upon arrival, the two towers of St. Kilian Cathedral welcome you.</span><br>
+      (A) <span class="en">This beautiful palace was built by the most prominent artists of the 18th century.</span><br>
+      (B) <span class="en">Within a five-minute walk, the Würzburg Residence will be on full display.</span><br>
+      (C) <span class="en">But the beauty of the city doesn&rsquo;t stop there; take a stroll along the Main.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p2q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p2q5-ex">▶ 레지덴츠 등장(B) → 그 궁전 설명(A) → 그러나 더 있다, 강변(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p2q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">Würzburg, a charming ______(1)______ town, offers St. Kilian Cathedral and the Würzburg Residence, a UNESCO World ______(2)______ Site.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p2w1')">모범답안 보기</button>
+      <div class="model-answer" id="p2w1">▶ (1) medieval &nbsp;/&nbsp; (2) Heritage</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 글쓴이가 좀 더 여유로운 경험으로 추천한 활동을 영어로 쓰시오.</div>
+      <div class="cond">조건: 완전한 영어 문장으로, 20단어 내외. 'stroll'과 'sunset'을 사용할 것.</div>
+      <textarea class="answer-box" placeholder="Write in English"></textarea>
+      <button class="model-btn" onclick="toggleModel('p2w2')">모범답안 보기</button>
+      <div class="model-answer" id="p2w2">▶ The writer recommends taking a stroll along the banks of the Main and watching the sunset behind the skyline.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-2 -->
+
+<!-- ===================== PASSAGE 3 ===================== -->
+<div class="passage-section" id="passage-3">
+  <div class="tabbar">
+    <button class="tab active" id="tab-3-1" onclick="selectTab(3,1)">전문</button>
+    <button class="tab" id="tab-3-2" onclick="selectTab(3,2)">문장분석</button>
+    <button class="tab" id="tab-3-3" onclick="selectTab(3,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-3-4" onclick="selectTab(3,4)">전문해석</button>
+    <button class="tab" id="tab-3-5" onclick="selectTab(3,5)">주제와 요지</button>
+    <button class="tab" id="tab-3-6" onclick="selectTab(3,6)">배경지식</button>
+    <button class="tab" id="tab-3-7" onclick="selectTab(3,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 4 · Passage 03</div>
+  <div class="phead">The Mozart Festival</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-3-1">
+    <div class="fulltext">
+      <p>If you&rsquo;re planning a trip to Würzburg in early summer, then count yourself lucky! Every year, the city transforms into a giant party scene in celebration of the great classical composer Wolfgang Mozart. From the Imperial Hall of the Würzburg Residence to the Court Gardens, you can enjoy Mozart&rsquo;s classical music, performed by some of the best symphony orchestras in the world. With over 60 concerts, including free pop-up street performances, you&rsquo;ll enjoy Mozart&rsquo;s charming sound all over the city. The grand architecture&rsquo;s reflection on the river, the lively markets in the town squares, and the beautiful music of the street performers combine to create a truly enchanting experience.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-3-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">If you&rsquo;re planning a trip to Würzburg in early summer, then count yourself lucky!</div>
+      <div class="slash"><b>If</b> you&rsquo;re planning a trip to Würzburg in early summer, / then <b>count yourself lucky</b>!</div>
+      <div class="ktr">만약 당신이 초여름에 뷔르츠부르크 여행을 계획하고 있다면, / 그렇다면 스스로를 운이 좋다고 여겨라!</div>
+      <div class="gram">
+        <span class="gi">&#9670; 조건 부사절 If</span> <span class="ge">&#9654; If you&rsquo;re planning</span> <span class="gp">&#9733; 현재진행으로 가까운 미래 계획</span><br>
+        <span class="gi">&#9670; 명령문(5형식)</span> <span class="ge">&#9654; count yourself lucky</span> <span class="gp">&#9733; count O C '~을 …라고 여기다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">Every year, the city transforms into a giant party scene in celebration of the great classical composer Wolfgang Mozart.</div>
+      <div class="slash">Every year, / the city <b>transforms into</b> a giant party scene / <b>in celebration of</b> the great classical composer Wolfgang Mozart.</div>
+      <div class="ktr">매년, / 그 도시는 거대한 축제의 장으로 변한다 / 위대한 고전 작곡가 볼프강 모차르트를 기념하여.</div>
+      <div class="gram">
+        <span class="gi">&#9670; transform into</span> <span class="ge">&#9654; transforms into a scene</span> <span class="gp">&#9733; '~로 변하다'</span><br>
+        <span class="gi">&#9670; in celebration of</span> <span class="ge">&#9654; in celebration of Mozart</span> <span class="gp">&#9733; '~을 기념하여'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">From the Imperial Hall of the Würzburg Residence to the Court Gardens, you can enjoy Mozart&rsquo;s classical music, performed by some of the best symphony orchestras in the world.</div>
+      <div class="slash"><b>From</b> the Imperial Hall of the Würzburg Residence <b>to</b> the Court Gardens, / you can enjoy Mozart&rsquo;s classical music, / <b>performed</b> by some of the best symphony orchestras in the world.</div>
+      <div class="ktr">뷔르츠부르크 레지덴츠의 황실 홀에서 궁정 정원에 이르기까지, / 당신은 모차르트의 고전 음악을 즐길 수 있다 / 세계 최고의 교향악단들이 연주하는.</div>
+      <div class="gram">
+        <span class="gi">&#9670; from A to B</span> <span class="ge">&#9654; From the Hall to the Gardens</span> <span class="gp">&#9733; '~에서 …까지'</span><br>
+        <span class="gi">&#9670; 과거분사 후치수식</span> <span class="ge">&#9654; music, performed by ...</span> <span class="gp">&#9733; (which is) performed</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">With over 60 concerts, including free pop-up street performances, you&rsquo;ll enjoy Mozart&rsquo;s charming sound all over the city.</div>
+      <div class="slash"><b>With</b> over 60 concerts, / <b>including</b> free pop-up street performances, / you&rsquo;ll enjoy Mozart&rsquo;s charming sound / all over the city.</div>
+      <div class="ktr">60회가 넘는 콘서트와 함께, / 무료 깜짝 거리 공연을 포함하여, / 당신은 모차르트의 매력적인 음악을 즐길 것이다 / 도시 전역에서.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 전치사 With</span> <span class="ge">&#9654; With over 60 concerts</span> <span class="gp">&#9733; '~와 함께', 부대 상황</span><br>
+        <span class="gi">&#9670; including(전치사)</span> <span class="ge">&#9654; including ... performances</span> <span class="gp">&#9733; '~을 포함하여'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">The grand architecture&rsquo;s reflection on the river, the lively markets in the town squares, and the beautiful music of the street performers combine to create a truly enchanting experience.</div>
+      <div class="slash">The grand architecture&rsquo;s reflection on the river, / the lively markets in the town squares, / and the beautiful music of the street performers / <b>combine to create</b> a truly enchanting experience.</div>
+      <div class="ktr">강에 비친 웅장한 건축물, / 광장의 활기찬 시장, / 그리고 거리 연주자들의 아름다운 음악이 / 결합되어 진정으로 매혹적인 경험을 만들어 낸다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 복수주어 병렬(A, B, and C)</span> <span class="ge">&#9654; reflection, markets, and music combine</span> <span class="gp">&#9733; 동사 combine (복수 일치)</span><br>
+        <span class="gi">&#9670; to부정사 결과/목적</span> <span class="ge">&#9654; combine to create</span> <span class="gp">&#9733; '결합되어 ~을 만들다'</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-3-3">
+    <div class="word"><span class="w">count yourself lucky</span><span class="pos">표현</span><span class="mean">스스로 운이 좋다고 여기다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">transform</span><span class="pos">v.</span><span class="mean">변화시키다, 변하다</span><span class="deriv">transformation (n.) 변화</span></div>
+    <div class="word"><span class="w">in celebration of</span><span class="pos">표현</span><span class="mean">~을 기념하여</span><span class="deriv">celebrate (v.) 기념하다</span></div>
+    <div class="word"><span class="w">composer</span><span class="pos">n.</span><span class="mean">작곡가</span><span class="deriv">compose (v.) 작곡하다</span></div>
+    <div class="word"><span class="w">imperial</span><span class="pos">adj.</span><span class="mean">황실의, 제국의</span><span class="deriv">empire (n.) 제국</span></div>
+    <div class="word"><span class="w">perform</span><span class="pos">v.</span><span class="mean">연주하다, 공연하다</span><span class="deriv">performance (n.) 공연</span></div>
+    <div class="word"><span class="w">symphony orchestra</span><span class="pos">n.</span><span class="mean">교향악단</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">pop-up</span><span class="pos">adj.</span><span class="mean">불쑥 열리는, 깜짝의</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">all over</span><span class="pos">표현</span><span class="mean">~전역에서, 곳곳에서</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">reflection</span><span class="pos">n.</span><span class="mean">(물에 비친) 반영, 상</span><span class="deriv">reflect (v.) 반사하다</span></div>
+    <div class="word"><span class="w">lively</span><span class="pos">adj.</span><span class="mean">활기찬</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">combine</span><span class="pos">v.</span><span class="mean">결합하다, 어우러지다</span><span class="deriv">combination (n.) 결합</span></div>
+    <div class="word"><span class="w">enchanting</span><span class="pos">adj.</span><span class="mean">매혹적인</span><span class="deriv">enchant (v.) 매혹하다</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-3-4">
+    <div class="trbox">
+      만약 초여름에 뷔르츠부르크 여행을 계획하고 있다면, 스스로를 운이 좋다고 여겨도 좋다! 매년 이 도시는 위대한 고전 작곡가 볼프강 모차르트를 기념하여 거대한 축제의 장으로 변한다. 뷔르츠부르크 레지덴츠의 황실 홀에서부터 궁정 정원에 이르기까지, 당신은 세계 최고의 교향악단들이 연주하는 모차르트의 고전 음악을 즐길 수 있다. 무료 깜짝 거리 공연을 포함해 60회가 넘는 콘서트가 열려, 당신은 도시 곳곳에서 모차르트의 매력적인 선율을 즐기게 될 것이다. 강에 비친 웅장한 건축물, 광장의 활기찬 시장, 그리고 거리 연주자들의 아름다운 음악이 한데 어우러져 진정으로 매혹적인 경험을 만들어 낸다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-3-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">매년 뷔르츠부르크에서 열리는 모차르트 음악 축제의 매력</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">초여름 뷔르츠부르크는 모차르트를 기리는 축제 도시로 변하며, 60회 이상의 콘서트와 거리 공연, 건축·시장·음악이 어우러져 매혹적인 경험을 선사한다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; 초여름 방문객은 행운 — 축제 시즌</div>
+      <div class="step"><b>소개</b> &middot; 모차르트 기념 축제로 도시 전체가 변신</div>
+      <div class="step"><b>전개</b> &middot; 60회 이상 콘서트·거리 공연, 최고 교향악단</div>
+      <div class="step"><b>마무리</b> &middot; 건축·시장·음악이 어우러진 매혹적 경험</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-3-6">
+    <div class="bgbox">
+      <h4>모차르트 페스티벌(Mozartfest Würzburg)</h4>
+      1921년에 시작된 독일의 대표적 클래식 음악 축제로, 매년 초여름 뷔르츠부르크에서 열린다. 레지덴츠 궁전을 중심으로 도시 곳곳에서 모차르트의 작품을 연주한다.
+      <h4>볼프강 아마데우스 모차르트</h4>
+      18세기 오스트리아 출신의 천재 작곡가. 교향곡, 오페라, 협주곡 등 600곡 이상을 남겼으며 고전주의 음악을 대표한다.
+      <h4>pop-up performance(깜짝 공연)</h4>
+      예고 없이 거리나 광장에서 불쑥 펼쳐지는 공연을 말한다. 'pop-up'은 갑자기 나타났다 사라지는 형태(팝업 스토어 등)에 두루 쓰인다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-3-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p3q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q1',this)">① 교향악단을 조직하는 방법</div>
+      <div class="opt" data-correct="1" onclick="pick('p3q1',this)">② 뷔르츠부르크에서 열리는 모차르트 축제의 매력</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q1',this)">③ 모차르트의 생애와 작품 세계</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q1',this)">④ 거리 공연자들의 수입 구조</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q1',this)">⑤ 바로크 건축물의 음향 효과</div>
+      <div class="explain" id="p3q1-ex">▶ 글은 매년 도시를 축제로 바꾸는 모차르트 페스티벌의 매력을 소개한다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p3q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">Every year, the city ______ into a giant party scene in celebration of Mozart.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q2',this)">① <span class="en">divides</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p3q2',this)">② <span class="en">transforms</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q2',this)">③ <span class="en">decreases</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q2',this)">④ <span class="en">escapes</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q2',this)">⑤ <span class="en">refuses</span></div>
+      <div class="explain" id="p3q2-ex">▶ 도시가 축제의 장으로 '변한다'는 흐름이므로 transform into. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p3q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">You can ①enjoy Mozart&rsquo;s music, ②<u>performing</u> by ③some of the best orchestras, ④with over 60 concerts ⑤including street performances.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q3',this)">① <span class="en">enjoy</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p3q3',this)">② <span class="en">performing</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q3',this)">③ <span class="en">some of</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q3',this)">④ <span class="en">with</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q3',this)">⑤ <span class="en">including</span></div>
+      <div class="explain" id="p3q3-ex">▶ music이 '연주되는' 대상이므로 수동 의미의 과거분사가 필요. performing → performed. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p3q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q4',this)">① 축제는 모차르트를 기념하여 열린다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q4',this)">② 레지덴츠 황실 홀과 궁정 정원에서 음악을 즐길 수 있다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p3q4',this)">③ 모든 콘서트는 유료로만 운영된다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q4',this)">④ 60회가 넘는 콘서트가 열린다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q4',this)">⑤ 무료 깜짝 거리 공연도 포함된다.</div>
+      <div class="explain" id="p3q4-ex">▶ 본문은 'free pop-up street performances(무료 거리 공연)'를 포함한다고 했다. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p3q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">If you&rsquo;re planning a trip to Würzburg in early summer, count yourself lucky!</span><br>
+      (A) <span class="en">With over 60 concerts, you&rsquo;ll enjoy Mozart&rsquo;s sound all over the city.</span><br>
+      (B) <span class="en">Every year, the city transforms into a giant party scene celebrating Mozart.</span><br>
+      (C) <span class="en">Architecture, markets, and music combine to create an enchanting experience.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p3q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p3q5-ex">▶ 축제로 변신(B) → 60회 콘서트 즐김(A) → 모든 요소가 어우러짐(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p3q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">In early summer, Würzburg ______(1)______ into a party scene in ______(2)______ of Mozart, with over 60 concerts across the city.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p3w1')">모범답안 보기</button>
+      <div class="model-answer" id="p3w1">▶ (1) transforms &nbsp;/&nbsp; (2) celebration</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 마지막 문장에서 '매혹적인 경험'을 만들어 내는 세 가지 요소를 우리말로 모두 쓰시오.</div>
+      <div class="cond">조건: 세 가지를 모두 포함할 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p3w2')">모범답안 보기</button>
+      <div class="model-answer" id="p3w2">▶ ① 강에 비친 웅장한 건축물, ② 광장의 활기찬 시장, ③ 거리 연주자들의 아름다운 음악.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-3 -->
+
+<!-- ===================== PASSAGE 4 ===================== -->
+<div class="passage-section" id="passage-4">
+  <div class="tabbar">
+    <button class="tab active" id="tab-4-1" onclick="selectTab(4,1)">전문</button>
+    <button class="tab" id="tab-4-2" onclick="selectTab(4,2)">문장분석</button>
+    <button class="tab" id="tab-4-3" onclick="selectTab(4,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-4-4" onclick="selectTab(4,4)">전문해석</button>
+    <button class="tab" id="tab-4-5" onclick="selectTab(4,5)">주제와 요지</button>
+    <button class="tab" id="tab-4-6" onclick="selectTab(4,6)">배경지식</button>
+    <button class="tab" id="tab-4-7" onclick="selectTab(4,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 4 · Passage 04</div>
+  <div class="phead">Rothenburg (ob der Tauber) &mdash; a Fairytale Wonderland</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-4-1">
+    <div class="fulltext">
+      <p>Get ready for a journey through time! Our next stop is Rothenburg, a fortified city that sits on top of the deep river valley of the Tauber. Rothenburg ob der Tauber, which translates to &ldquo;Red Castle above the Tauber,&rdquo; is named for its position overlooking the river. The town boasts medieval architecture and half-timbered houses that create a truly unique atmosphere. To fully immerse yourself in this charming location, you can take a relaxed stroll through the colorful houses. If you happen to visit during the Christmas season, you will have the chance to shop for adorable ornaments and other unique items at Rothenburg&rsquo;s Christmas market.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-4-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">Get ready for a journey through time!</div>
+      <div class="slash"><b>Get ready for</b> a journey / through time!</div>
+      <div class="ktr">여행을 준비하라 / 시간을 거슬러 가는!</div>
+      <div class="gram">
+        <span class="gi">&#9670; 명령문</span> <span class="ge">&#9654; Get ready for</span> <span class="gp">&#9733; '~을 준비하다'</span><br>
+        <span class="gi">&#9670; 비유 표현</span> <span class="ge">&#9654; a journey through time</span> <span class="gp">&#9733; '시간 여행', 중세 분위기 암시</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">Our next stop is Rothenburg, a fortified city that sits on top of the deep river valley of the Tauber.</div>
+      <div class="slash">Our next stop is Rothenburg, / <b>a fortified city</b> / <b>that</b> sits on top of the deep river valley of the Tauber.</div>
+      <div class="ktr">우리의 다음 목적지는 로텐부르크이다 / 요새화된 도시인 / 타우버강의 깊은 계곡 위에 자리한.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 동격 콤마</span> <span class="ge">&#9654; Rothenburg, a fortified city</span> <span class="gp">&#9733; 명사 부연</span><br>
+        <span class="gi">&#9670; 주격 관계대명사 that</span> <span class="ge">&#9654; city that sits</span> <span class="gp">&#9733; 선행사 city, 단수 동사 sits</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">Rothenburg ob der Tauber, which translates to &ldquo;Red Castle above the Tauber,&rdquo; is named for its position overlooking the river.</div>
+      <div class="slash">Rothenburg ob der Tauber, / <b>which</b> translates to &ldquo;Red Castle above the Tauber,&rdquo; / <b>is named for</b> its position / <b>overlooking</b> the river.</div>
+      <div class="ktr">로텐부르크 오브 데어 타우버는, / '타우버강 위의 붉은 성'으로 번역되는데, / 그 위치 때문에 그렇게 이름 붙여졌다 / 강을 내려다보는.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 계속적 관계대명사 which</span> <span class="ge">&#9654; , which translates to</span> <span class="gp">&#9733; 삽입절</span><br>
+        <span class="gi">&#9670; be named for</span> <span class="ge">&#9654; is named for its position</span> <span class="gp">&#9733; '~때문에 이름 지어지다'</span><br>
+        <span class="gi">&#9670; 현재분사 수식</span> <span class="ge">&#9654; position overlooking</span> <span class="gp">&#9733; '~을 내려다보는'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">The town boasts medieval architecture and half-timbered houses that create a truly unique atmosphere.</div>
+      <div class="slash">The town <b>boasts</b> medieval architecture and half-timbered houses / <b>that</b> create a truly unique atmosphere.</div>
+      <div class="ktr">그 마을은 중세 건축물과 반목조 가옥들을 자랑한다 / 진정으로 독특한 분위기를 만들어 내는.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 동사 boast</span> <span class="ge">&#9654; boasts medieval architecture</span> <span class="gp">&#9733; '~을 자랑하다, 갖추다'</span><br>
+        <span class="gi">&#9670; 주격 관계대명사 that</span> <span class="ge">&#9654; houses that create</span> <span class="gp">&#9733; 선행사 houses(복수) → create</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">To fully immerse yourself in this charming location, you can take a relaxed stroll through the colorful houses.</div>
+      <div class="slash"><b>To fully immerse yourself</b> in this charming location, / you can take a relaxed stroll / through the colorful houses.</div>
+      <div class="ktr">이 매력적인 장소에 완전히 빠져들기 위해, / 당신은 여유로운 산책을 할 수 있다 / 색색의 집들 사이로.</div>
+      <div class="gram">
+        <span class="gi">&#9670; to부정사 목적</span> <span class="ge">&#9654; To immerse yourself</span> <span class="gp">&#9733; '~하기 위해'</span><br>
+        <span class="gi">&#9670; immerse oneself in</span> <span class="ge">&#9654; immerse yourself in</span> <span class="gp">&#9733; '~에 몰입하다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">If you happen to visit during the Christmas season, you will have the chance to shop for adorable ornaments and other unique items at Rothenburg&rsquo;s Christmas market.</div>
+      <div class="slash"><b>If</b> you <b>happen to visit</b> during the Christmas season, / you will have the chance <b>to shop for</b> adorable ornaments and other unique items / at Rothenburg&rsquo;s Christmas market.</div>
+      <div class="ktr">만약 당신이 크리스마스 시즌에 우연히 방문하게 된다면, / 당신은 사랑스러운 장식품과 다른 독특한 물건들을 살 기회를 가질 것이다 / 로텐부르크의 크리스마스 시장에서.</div>
+      <div class="gram">
+        <span class="gi">&#9670; happen to+동사원형</span> <span class="ge">&#9654; happen to visit</span> <span class="gp">&#9733; '우연히/마침 ~하다'</span><br>
+        <span class="gi">&#9670; the chance to부정사</span> <span class="ge">&#9654; the chance to shop</span> <span class="gp">&#9733; '~할 기회'</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-4-3">
+    <div class="word"><span class="w">get ready for</span><span class="pos">표현</span><span class="mean">~을 준비하다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">fortified</span><span class="pos">adj.</span><span class="mean">요새화된</span><span class="deriv">fortify (v.) 요새화하다</span></div>
+    <div class="word"><span class="w">valley</span><span class="pos">n.</span><span class="mean">계곡, 골짜기</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">translate to</span><span class="pos">표현</span><span class="mean">~로 번역되다/해석되다</span><span class="deriv">translation (n.) 번역</span></div>
+    <div class="word"><span class="w">be named for</span><span class="pos">표현</span><span class="mean">~때문에 이름 붙다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">overlook</span><span class="pos">v.</span><span class="mean">내려다보다, 굽어보다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">boast</span><span class="pos">v.</span><span class="mean">자랑하다, 갖추다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">half-timbered</span><span class="pos">adj.</span><span class="mean">반목조의 (목재 골조가 드러난)</span><span class="deriv">timber (n.) 목재</span></div>
+    <div class="word"><span class="w">atmosphere</span><span class="pos">n.</span><span class="mean">분위기, 대기</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">immerse</span><span class="pos">v.</span><span class="mean">몰입시키다, 담그다</span><span class="deriv">immersion (n.) 몰입</span></div>
+    <div class="word"><span class="w">happen to</span><span class="pos">표현</span><span class="mean">우연히/마침 ~하다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">adorable</span><span class="pos">adj.</span><span class="mean">사랑스러운</span><span class="deriv">adore (v.) 아주 좋아하다</span></div>
+    <div class="word"><span class="w">ornament</span><span class="pos">n.</span><span class="mean">장식품</span><span class="deriv">ornamental (adj.) 장식의</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-4-4">
+    <div class="trbox">
+      시간을 거슬러 가는 여행을 준비하라! 우리의 다음 목적지는 로텐부르크로, 타우버강의 깊은 계곡 위에 자리한 요새 도시다. '로텐부르크 오브 데어 타우버'는 '타우버강 위의 붉은 성'으로 번역되는데, 강을 내려다보는 위치 때문에 그렇게 이름 붙여졌다. 이 마을은 중세 건축물과 반목조 가옥들을 자랑하며, 그것들이 진정으로 독특한 분위기를 만들어 낸다. 이 매력적인 장소에 흠뻑 빠져들고 싶다면, 색색의 집들 사이로 여유롭게 산책해 볼 수 있다. 만약 크리스마스 시즌에 마침 방문하게 된다면, 로텐부르크의 크리스마스 시장에서 사랑스러운 장식품과 독특한 물건들을 살 기회를 갖게 될 것이다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-4-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">동화 같은 중세 도시 로텐부르크의 이름 유래와 매력</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">타우버강 위의 요새 도시 로텐부르크는 이름의 유래부터 중세 건축·반목조 가옥, 크리스마스 시장까지 동화 같은 분위기를 지닌 명소다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; '시간 여행' 비유로 중세 분위기 예고</div>
+      <div class="step"><b>위치·이름</b> &middot; 타우버강 위 요새 → '붉은 성'이라는 이름 유래</div>
+      <div class="step"><b>특징</b> &middot; 중세 건축·반목조 가옥의 독특한 분위기</div>
+      <div class="step"><b>체험</b> &middot; 산책과 크리스마스 시장 쇼핑 추천</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-4-6">
+    <div class="bgbox">
+      <h4>로텐부르크 오브 데어 타우버</h4>
+      독일 바이에른주의 중세 도시로, 성벽이 거의 온전히 남아 있어 '중세가 그대로 보존된 도시'로 불린다. 'ob der Tauber'는 '타우버강 위'라는 뜻이다.
+      <h4>반목조 가옥(half-timbered house)</h4>
+      나무 골조를 겉으로 드러내고 그 사이를 흙·벽돌로 채운 유럽 전통 가옥 양식이다. 독일·영국 등지의 중세 마을 풍경을 대표한다.
+      <h4>독일의 크리스마스 마켓(Weihnachtsmarkt)</h4>
+      대림절(크리스마스 전 약 4주) 기간에 광장에 서는 전통 시장으로, 장식품·먹거리·수공예품을 판다. 로텐부르크의 마켓은 세계적으로 유명하다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-4-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p4q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q1',this)">① 중세 성벽의 군사적 기능</div>
+      <div class="opt" data-correct="1" onclick="pick('p4q1',this)">② 동화 같은 중세 도시 로텐부르크의 매력</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q1',this)">③ 크리스마스 장식품의 제작 과정</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q1',this)">④ 타우버강의 수질 관리</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q1',this)">⑤ 반목조 가옥의 건축 공법</div>
+      <div class="explain" id="p4q1-ex">▶ 이름 유래, 중세 건축, 크리스마스 시장 등 로텐부르크의 매력이 중심이다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p4q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">The town ______ medieval architecture and half-timbered houses that create a unique atmosphere.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q2',this)">① <span class="en">hides</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q2',this)">② <span class="en">destroys</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p4q2',this)">③ <span class="en">boasts</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q2',this)">④ <span class="en">lacks</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q2',this)">⑤ <span class="en">forgets</span></div>
+      <div class="explain" id="p4q2-ex">▶ 마을이 멋진 건축물을 '자랑한다/갖추고 있다'는 흐름이므로 boast. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p4q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">Rothenburg, ①which translates to &ldquo;Red Castle,&rdquo; is ②named for its position ③<u>overlooked</u> the river, and ④boasts houses ⑤that create a unique atmosphere.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q3',this)">① <span class="en">which</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q3',this)">② <span class="en">named</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p4q3',this)">③ <span class="en">overlooked</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q3',this)">④ <span class="en">boasts</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q3',this)">⑤ <span class="en">that</span></div>
+      <div class="explain" id="p4q3-ex">▶ position이 강을 '내려다보는' 능동 의미이므로 현재분사. overlooked → overlooking. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p4q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q4',this)">① 로텐부르크는 타우버강 계곡 위에 자리한 요새 도시다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q4',this)">② 도시 이름은 '타우버강 위의 붉은 성'으로 번역된다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q4',this)">③ 중세 건축물과 반목조 가옥이 독특한 분위기를 만든다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p4q4',this)">④ 크리스마스 시장은 여름에만 열린다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q4',this)">⑤ 색색의 집들 사이로 산책할 수 있다.</div>
+      <div class="explain" id="p4q4-ex">▶ 본문은 '크리스마스 시즌'에 방문하면 시장에서 쇼핑할 수 있다고 했다. 정답 ④</div>
+      <button class="reset-btn" onclick="resetQ('p4q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">Our next stop is Rothenburg, a fortified city above the Tauber valley.</span><br>
+      (A) <span class="en">The town boasts medieval architecture and half-timbered houses.</span><br>
+      (B) <span class="en">Its name translates to &ldquo;Red Castle above the Tauber,&rdquo; named for its position.</span><br>
+      (C) <span class="en">During the Christmas season, you can shop at Rothenburg&rsquo;s Christmas market.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p4q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p4q5-ex">▶ 이름 유래(B) → 도시의 건축 특징(A) → 크리스마스 시장 체험(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p4q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">Rothenburg is ______(1)______ for its position overlooking the Tauber, and its medieval houses create a unique ______(2)______.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p4w1')">모범답안 보기</button>
+      <div class="model-answer" id="p4w1">▶ (1) named &nbsp;/&nbsp; (2) atmosphere</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 'Rothenburg ob der Tauber'라는 이름이 붙은 이유를 우리말로 쓰시오.</div>
+      <div class="cond">조건: 본문 내용을 근거로 한 문장으로 쓸 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p4w2')">모범답안 보기</button>
+      <div class="model-answer" id="p4w2">▶ 타우버강을 내려다보는 위치에 자리하고 있어 '타우버강 위의 붉은 성'이라는 뜻의 이름이 붙었다.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-4 -->
+
+<!-- ===================== PASSAGE 5 ===================== -->
+<div class="passage-section" id="passage-5">
+  <div class="tabbar">
+    <button class="tab active" id="tab-5-1" onclick="selectTab(5,1)">전문</button>
+    <button class="tab" id="tab-5-2" onclick="selectTab(5,2)">문장분석</button>
+    <button class="tab" id="tab-5-3" onclick="selectTab(5,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-5-4" onclick="selectTab(5,4)">전문해석</button>
+    <button class="tab" id="tab-5-5" onclick="selectTab(5,5)">주제와 요지</button>
+    <button class="tab" id="tab-5-6" onclick="selectTab(5,6)">배경지식</button>
+    <button class="tab" id="tab-5-7" onclick="selectTab(5,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 4 · Passage 05</div>
+  <div class="phead">Schneeball &mdash; a 500-Year-Old Treat</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-5-1">
+    <div class="fulltext">
+      <p>When looking for a sweet treat during your travels in Germany, try a Schneeball in Rothenburg. The Schneeball, whose name means &ldquo;snowball&rdquo; in English, is a deep-fried pastry that has been popular for over 500 years. I like the classic icing sugar flavor, but other choices include chocolate, caramel, or fruit-filled. Whatever you choose, it&rsquo;s important to know a Schneeball is tricky to break open. So, you&rsquo;ll need to use a wooden hammer to break through the crust. It used to be served only on special occasions like weddings, but now you can find it year-round in pastry shops and cafes. It can be messy to eat, but that&rsquo;s all part of the fun. Don&rsquo;t miss this signature treat during your visit!</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-5-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">When looking for a sweet treat during your travels in Germany, try a Schneeball in Rothenburg.</div>
+      <div class="slash"><b>When looking for</b> a sweet treat during your travels in Germany, / <b>try</b> a Schneeball in Rothenburg.</div>
+      <div class="ktr">독일 여행 중 달콤한 간식을 찾을 때, / 로텐부르크에서 슈니발을 먹어 보라.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 분사구문(시간)</span> <span class="ge">&#9654; When (you are) looking for</span> <span class="gp">&#9733; 부사절 주어+be 생략</span><br>
+        <span class="gi">&#9670; 명령문</span> <span class="ge">&#9654; try a Schneeball</span> <span class="gp">&#9733; 동사원형 권유</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">The Schneeball, whose name means &ldquo;snowball&rdquo; in English, is a deep-fried pastry that has been popular for over 500 years.</div>
+      <div class="slash">The Schneeball, / <b>whose</b> name means &ldquo;snowball&rdquo; in English, / is a deep-fried pastry / <b>that has been</b> popular for over 500 years.</div>
+      <div class="ktr">슈니발은, / 그 이름이 영어로 'snowball'을 뜻하는데, / 기름에 튀긴 페이스트리다 / 500년 넘게 인기 있어 온.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 소유격 관계대명사 whose</span> <span class="ge">&#9654; whose name means</span> <span class="gp">&#9733; 삽입절</span><br>
+        <span class="gi">&#9670; 현재완료(계속)</span> <span class="ge">&#9654; has been popular for 500 years</span> <span class="gp">&#9733; for+기간</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">I like the classic icing sugar flavor, but other choices include chocolate, caramel, or fruit-filled.</div>
+      <div class="slash">I like the classic icing sugar flavor, / <b>but</b> other choices <b>include</b> chocolate, caramel, or fruit-filled.</div>
+      <div class="ktr">나는 고전적인 슈가 파우더 맛을 좋아한다, / 그러나 다른 선택지로는 초콜릿, 캐러멜, 또는 과일 충전 맛이 있다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 역접 but</span> <span class="ge">&#9654; but other choices</span> <span class="gp">&#9733; 개인 취향 vs 다른 선택</span><br>
+        <span class="gi">&#9670; 명사 병렬</span> <span class="ge">&#9654; chocolate, caramel, or fruit-filled</span> <span class="gp">&#9733; A, B, or C</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">Whatever you choose, it&rsquo;s important to know a Schneeball is tricky to break open.</div>
+      <div class="slash"><b>Whatever</b> you choose, / <b>it&rsquo;s</b> important <b>to know</b> / a Schneeball is <b>tricky to break open</b>.</div>
+      <div class="ktr">무엇을 고르든, / 아는 것이 중요하다 / 슈니발은 깨서 열기가 까다롭다는 것을.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 복합관계대명사 Whatever</span> <span class="ge">&#9654; Whatever you choose</span> <span class="gp">&#9733; '무엇을 ~하든', 양보</span><br>
+        <span class="gi">&#9670; 가주어 It ~ to부정사</span> <span class="ge">&#9654; it&rsquo;s important to know</span> <span class="gp">&#9733; to know가 진주어</span><br>
+        <span class="gi">&#9670; 난이형용사+to부정사</span> <span class="ge">&#9654; tricky to break open</span> <span class="gp">&#9733; '깨기에 까다로운'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">So, you&rsquo;ll need to use a wooden hammer to break through the crust.</div>
+      <div class="slash"><b>So</b>, you&rsquo;ll need to use a wooden hammer / <b>to break through</b> the crust.</div>
+      <div class="ktr">그래서, 당신은 나무망치를 사용해야 할 것이다 / 겉껍질을 깨뜨리기 위해.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 결과 So</span> <span class="ge">&#9654; So, you&rsquo;ll need</span> <span class="gp">&#9733; 앞 문장의 결과</span><br>
+        <span class="gi">&#9670; to부정사 목적</span> <span class="ge">&#9654; to break through</span> <span class="gp">&#9733; '~을 뚫고 깨기 위해'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">It used to be served only on special occasions like weddings, but now you can find it year-round in pastry shops and cafes.</div>
+      <div class="slash">It <b>used to be served</b> only on special occasions like weddings, / but now you can find it <b>year-round</b> in pastry shops and cafes.</div>
+      <div class="ktr">그것은 결혼식 같은 특별한 날에만 제공되곤 했다, / 그러나 이제는 일년 내내 제과점과 카페에서 찾을 수 있다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; used to+동사원형</span> <span class="ge">&#9654; used to be served</span> <span class="gp">&#9733; '(과거에) ~하곤 했다'(현재는 아님)</span><br>
+        <span class="gi">&#9670; 부사 year-round</span> <span class="ge">&#9654; find it year-round</span> <span class="gp">&#9733; '일년 내내'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">It can be messy to eat, but that&rsquo;s all part of the fun.</div>
+      <div class="slash">It can be messy to eat, / <b>but</b> that&rsquo;s <b>all part of the fun</b>.</div>
+      <div class="ktr">그것은 먹기에 지저분할 수 있다, / 그러나 그것도 다 재미의 일부다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 난이형용사+to부정사</span> <span class="ge">&#9654; messy to eat</span> <span class="gp">&#9733; '먹기에 지저분한'</span><br>
+        <span class="gi">&#9670; 관용 표현</span> <span class="ge">&#9654; part of the fun</span> <span class="gp">&#9733; '재미의 일부'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">8</span>
+      <div class="ebox">Don&rsquo;t miss this signature treat during your visit!</div>
+      <div class="slash"><b>Don&rsquo;t miss</b> this signature treat / during your visit!</div>
+      <div class="ktr">이 대표 간식을 놓치지 마라 / 방문하는 동안!</div>
+      <div class="gram">
+        <span class="gi">&#9670; 부정 명령문</span> <span class="ge">&#9654; Don&rsquo;t miss</span> <span class="gp">&#9733; '~을 놓치지 마라'</span><br>
+        <span class="gi">&#9670; 형용사 signature</span> <span class="ge">&#9654; signature treat</span> <span class="gp">&#9733; '대표적인, 명물의'</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-5-3">
+    <div class="word"><span class="w">treat</span><span class="pos">n.</span><span class="mean">간식, 특별한 먹거리</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">deep-fried</span><span class="pos">adj.</span><span class="mean">기름에 튀긴</span><span class="deriv">fry (v.) 튀기다</span></div>
+    <div class="word"><span class="w">pastry</span><span class="pos">n.</span><span class="mean">페이스트리, 반죽 과자</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">flavor</span><span class="pos">n.</span><span class="mean">맛, 풍미</span><span class="deriv">flavorful (adj.) 풍미 있는</span></div>
+    <div class="word"><span class="w">include</span><span class="pos">v.</span><span class="mean">포함하다</span><span class="deriv">inclusion (n.) 포함</span></div>
+    <div class="word"><span class="w">tricky</span><span class="pos">adj.</span><span class="mean">까다로운, 다루기 힘든</span><span class="deriv">trick (n.) 묘기</span></div>
+    <div class="word"><span class="w">crust</span><span class="pos">n.</span><span class="mean">겉껍질, 딱딱한 표면</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">used to</span><span class="pos">표현</span><span class="mean">(과거에) ~하곤 했다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">occasion</span><span class="pos">n.</span><span class="mean">(특별한) 때, 행사</span><span class="deriv">occasional (adj.) 가끔의</span></div>
+    <div class="word"><span class="w">year-round</span><span class="pos">adv./adj.</span><span class="mean">일년 내내(의)</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">messy</span><span class="pos">adj.</span><span class="mean">지저분한, 엉망인</span><span class="deriv">mess (n.) 엉망</span></div>
+    <div class="word"><span class="w">signature</span><span class="pos">adj.</span><span class="mean">대표적인, 명물의</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">break through</span><span class="pos">표현</span><span class="mean">~을 뚫고 나가다/깨다</span><span class="deriv">&mdash;</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-5-4">
+    <div class="trbox">
+      독일 여행 중 달콤한 간식을 찾고 있다면, 로텐부르크에서 슈니발(Schneeball)을 먹어 보라. 그 이름이 영어로 'snowball(눈덩이)'을 뜻하는 슈니발은 500년 넘게 사랑받아 온, 기름에 튀긴 페이스트리다. 나는 고전적인 슈가 파우더 맛을 좋아하지만, 초콜릿, 캐러멜, 과일이 든 것 등 다른 선택지도 있다. 무엇을 고르든, 슈니발은 깨서 열기가 까다롭다는 점을 알아 두는 것이 중요하다. 그래서 겉껍질을 깨려면 나무망치를 사용해야 할 것이다. 예전에는 결혼식 같은 특별한 날에만 제공되곤 했지만, 이제는 일년 내내 제과점과 카페에서 찾을 수 있다. 먹다 보면 좀 지저분해질 수 있지만, 그것도 다 재미의 일부다. 방문하는 동안 이 대표 간식을 놓치지 마라!
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-5-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">로텐부르크의 500년 전통 간식 슈니발의 특징과 즐기는 법</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">슈니발은 500년 넘게 사랑받아 온 튀긴 페이스트리로, 다양한 맛이 있고 나무망치로 깨 먹는 독특함이 있으며 이제는 일년 내내 즐길 수 있는 로텐부르크의 명물이다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; 달콤한 간식을 찾는다면 슈니발 추천</div>
+      <div class="step"><b>소개</b> &middot; 이름 뜻('눈덩이')과 500년 역사, 다양한 맛</div>
+      <div class="step"><b>특징</b> &middot; 단단해서 나무망치로 깨 먹는 점</div>
+      <div class="step"><b>마무리</b> &middot; 이제 연중 판매 — 놓치지 말라는 권유</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-5-6">
+    <div class="bgbox">
+      <h4>슈니발(Schneeball)</h4>
+      독일 프랑켄 지방, 특히 로텐부르크의 전통 과자다. 'Schneeball'은 독일어로 '눈덩이'라는 뜻이며, 둥근 공 모양에서 비롯되었다. 반죽을 둥글게 뭉쳐 튀긴 뒤 슈가 파우더, 초콜릿 등을 입힌다.
+      <h4>왜 나무망치로 깰까?</h4>
+      겉이 단단하게 튀겨져 손이나 입으로 베어 물기 어렵다. 그래서 전통적으로 작은 나무망치로 깨뜨려 조각내 먹는다. 이 독특한 먹는 방식 자체가 관광객에게 즐거운 경험이 된다.
+      <h4>used to 의미</h4>
+      'used to + 동사원형'은 '과거에 ~하곤 했으나 지금은 아니다'라는 과거의 습관·상태를 나타낸다. 본문에서는 '예전엔 특별한 날에만' → '지금은 연중'으로 변화를 보여 준다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-5-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p5q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q1',this)">① 독일 결혼식의 전통 음식</div>
+      <div class="opt" data-correct="1" onclick="pick('p5q1',this)">② 로텐부르크의 전통 간식 슈니발의 특징과 즐기는 법</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q1',this)">③ 페이스트리를 튀기는 조리법</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q1',this)">④ 슈가 파우더의 제조 과정</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q1',this)">⑤ 독일 카페 산업의 성장</div>
+      <div class="explain" id="p5q1-ex">▶ 슈니발의 유래·맛·먹는 법·권유가 중심 내용이다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p5q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p5q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">A Schneeball is tricky to break open, so you&rsquo;ll need a wooden hammer to break through the ______.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q2',this)">① <span class="en">river</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q2',this)">② <span class="en">window</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p5q2',this)">③ <span class="en">crust</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q2',this)">④ <span class="en">silence</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q2',this)">⑤ <span class="en">crowd</span></div>
+      <div class="explain" id="p5q2-ex">▶ 단단한 '겉껍질(crust)'을 깨야 하므로 crust. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p5q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p5q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">The Schneeball, ①whose name means &ldquo;snowball,&rdquo; ②is a pastry ③that ④<u>have been</u> popular for over 500 years, used to ⑤be served only on special occasions.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q3',this)">① <span class="en">whose</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q3',this)">② <span class="en">is</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q3',this)">③ <span class="en">that</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p5q3',this)">④ <span class="en">have been</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q3',this)">⑤ <span class="en">be served</span></div>
+      <div class="explain" id="p5q3-ex">▶ 관계대명사 that의 선행사가 단수 a pastry이므로 have → has. 정답 ④</div>
+      <button class="reset-btn" onclick="resetQ('p5q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p5q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q4',this)">① 슈니발은 영어로 'snowball'을 뜻한다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q4',this)">② 500년 넘게 인기 있어 온 튀긴 페이스트리다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q4',this)">③ 단단해서 나무망치로 깨야 한다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p5q4',this)">④ 오늘날에도 결혼식 같은 특별한 날에만 판다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q4',this)">⑤ 초콜릿·캐러멜 등 다양한 맛이 있다.</div>
+      <div class="explain" id="p5q4-ex">▶ 예전엔 특별한 날에만 제공되었지만 '지금은 연중' 판매된다. 정답 ④</div>
+      <button class="reset-btn" onclick="resetQ('p5q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p5q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">The Schneeball is a deep-fried pastry that has been popular for over 500 years.</span><br>
+      (A) <span class="en">So, you&rsquo;ll need to use a wooden hammer to break through the crust.</span><br>
+      (B) <span class="en">Whatever you choose, a Schneeball is tricky to break open.</span><br>
+      (C) <span class="en">It used to be served only on special occasions, but now it&rsquo;s available year-round.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p5q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p5q5-ex">▶ 깨기 까다로움(B) → 그래서 나무망치(A) → 판매 시기 변화(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p5q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">The Schneeball is ______(1)______ to break open, so you need a wooden ______(2)______ to break through its hard crust.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p5w1')">모범답안 보기</button>
+      <div class="model-answer" id="p5w1">▶ (1) tricky &nbsp;/&nbsp; (2) hammer</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 슈니발을 판매하는 시기가 과거와 현재에 어떻게 달라졌는지 우리말로 쓰시오.</div>
+      <div class="cond">조건: 과거와 현재를 대비하여 한 문장으로 쓸 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p5w2')">모범답안 보기</button>
+      <div class="model-answer" id="p5w2">▶ 예전에는 결혼식 같은 특별한 날에만 제공되었지만, 지금은 일년 내내 제과점과 카페에서 살 수 있다.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-5 -->
+
+<!-- ===================== PASSAGE 6 ===================== -->
+<div class="passage-section" id="passage-6">
+  <div class="tabbar">
+    <button class="tab active" id="tab-6-1" onclick="selectTab(6,1)">전문</button>
+    <button class="tab" id="tab-6-2" onclick="selectTab(6,2)">문장분석</button>
+    <button class="tab" id="tab-6-3" onclick="selectTab(6,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-6-4" onclick="selectTab(6,4)">전문해석</button>
+    <button class="tab" id="tab-6-5" onclick="selectTab(6,5)">주제와 요지</button>
+    <button class="tab" id="tab-6-6" onclick="selectTab(6,6)">배경지식</button>
+    <button class="tab" id="tab-6-7" onclick="selectTab(6,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 4 · Passage 06</div>
+  <div class="phead">Füssen &mdash; a City of Neuschwanstein Castle</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-6-1">
+    <div class="fulltext">
+      <p>Füssen, in southern Germany, is the final stop on the Romantic Road. It is an attractive old town at the foot of the Alps with the Lech running right through it. Füssen is the perfect place to take a rest after traveling along the road, which is exactly what I did when I discovered an open-air spa. The breathtaking views surrounding me made the experience even more delightful. However, the real highlight of Füssen was the world-famous Neuschwanstein Castle. Situated on top of a hill, the castle provides magnificent views. It has inspired castle depictions in animations such as Sleeping Beauty and Cinderella. The castle was built by King Ludwig II, a great supporter of the celebrated composer Richard Wagner. It is worth noting that the name &ldquo;Neuschwanstein,&rdquo; meaning &ldquo;New Swan Castle,&rdquo; is derived from the Knight of the Swan legend, which inspired an opera by Wagner.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-6-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">Füssen, in southern Germany, is the final stop on the Romantic Road.</div>
+      <div class="slash">Füssen, in southern Germany, / is <b>the final stop</b> / on the Romantic Road.</div>
+      <div class="ktr">독일 남부의 퓌센은, / 마지막 목적지이다 / 로맨틱 가도의.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 삽입어구</span> <span class="ge">&#9654; Füssen, in southern Germany,</span> <span class="gp">&#9733; 콤마로 위치 부연</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">It is an attractive old town at the foot of the Alps with the Lech running right through it.</div>
+      <div class="slash">It is an attractive old town / <b>at the foot of</b> the Alps / <b>with</b> the Lech <b>running</b> right through it.</div>
+      <div class="ktr">그곳은 매력적인 옛 마을이다 / 알프스 기슭에 있는 / 레흐강이 그 사이를 곧장 흐르는 채로.</div>
+      <div class="gram">
+        <span class="gi">&#9670; at the foot of</span> <span class="ge">&#9654; at the foot of the Alps</span> <span class="gp">&#9733; '~의 기슭에'</span><br>
+        <span class="gi">&#9670; with+O+분사(부대상황)</span> <span class="ge">&#9654; with the Lech running</span> <span class="gp">&#9733; '~가 …한 채로'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">Füssen is the perfect place to take a rest after traveling along the road, which is exactly what I did when I discovered an open-air spa.</div>
+      <div class="slash">Füssen is the perfect place <b>to take a rest</b> after traveling along the road, / <b>which</b> is exactly <b>what</b> I did / when I discovered an open-air spa.</div>
+      <div class="ktr">퓌센은 길을 따라 여행한 후 휴식을 취하기에 완벽한 곳이다, / 그리고 그것이 바로 내가 한 일이었다 / 내가 노천 온천을 발견했을 때.</div>
+      <div class="gram">
+        <span class="gi">&#9670; to부정사 형용사적 용법</span> <span class="ge">&#9654; place to take a rest</span> <span class="gp">&#9733; place 수식</span><br>
+        <span class="gi">&#9670; 계속적 which + 관계대명사 what</span> <span class="ge">&#9654; , which is what I did</span> <span class="gp">&#9733; which=앞 내용, what=선행사 포함</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">The breathtaking views surrounding me made the experience even more delightful.</div>
+      <div class="slash">The breathtaking views <b>surrounding me</b> / <b>made</b> the experience <b>even more delightful</b>.</div>
+      <div class="ktr">나를 둘러싼 숨막히게 멋진 경치가 / 그 경험을 훨씬 더 즐겁게 만들었다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 현재분사 후치수식</span> <span class="ge">&#9654; views surrounding me</span> <span class="gp">&#9733; '나를 둘러싼'</span><br>
+        <span class="gi">&#9670; make+O+형용사 / 비교급 강조</span> <span class="ge">&#9654; made ... even more delightful</span> <span class="gp">&#9733; even+비교급 '훨씬'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">However, the real highlight of Füssen was the world-famous Neuschwanstein Castle.</div>
+      <div class="slash"><b>However</b>, / the real highlight of Füssen / was the world-famous Neuschwanstein Castle.</div>
+      <div class="ktr">하지만, / 퓌센의 진짜 하이라이트는 / 세계적으로 유명한 노이슈반슈타인 성이었다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 역접 However</span> <span class="ge">&#9654; However, the real highlight</span> <span class="gp">&#9733; 온천 → 성으로 초점 전환</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">Situated on top of a hill, the castle provides magnificent views.</div>
+      <div class="slash"><b>Situated</b> on top of a hill, / the castle provides magnificent views.</div>
+      <div class="ktr">언덕 꼭대기에 자리해서, / 그 성은 장엄한 경치를 제공한다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 분사구문(수동)</span> <span class="ge">&#9654; (Being) Situated on top</span> <span class="gp">&#9733; '~에 위치하여'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">It has inspired castle depictions in animations such as Sleeping Beauty and Cinderella.</div>
+      <div class="slash">It <b>has inspired</b> castle depictions / in animations <b>such as</b> Sleeping Beauty and Cinderella.</div>
+      <div class="ktr">그것은 성의 묘사에 영감을 주었다 / 잠자는 숲속의 공주와 신데렐라 같은 애니메이션 속의.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 현재완료(경험·결과)</span> <span class="ge">&#9654; has inspired</span> <span class="gp">&#9733; '영감을 주어 왔다'</span><br>
+        <span class="gi">&#9670; such as</span> <span class="ge">&#9654; such as Sleeping Beauty</span> <span class="gp">&#9733; '~와 같은', 예시</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">8</span>
+      <div class="ebox">The castle was built by King Ludwig II, a great supporter of the celebrated composer Richard Wagner.</div>
+      <div class="slash">The castle <b>was built by</b> King Ludwig II, / <b>a great supporter</b> of the celebrated composer Richard Wagner.</div>
+      <div class="ktr">그 성은 루트비히 2세에 의해 지어졌다 / 저명한 작곡가 리하르트 바그너의 열렬한 후원자였던.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 수동태+by</span> <span class="ge">&#9654; was built by King Ludwig II</span> <span class="gp">&#9733; 행위자 by</span><br>
+        <span class="gi">&#9670; 동격 콤마</span> <span class="ge">&#9654; Ludwig II, a great supporter</span> <span class="gp">&#9733; 인물 부연</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">9</span>
+      <div class="ebox">It is worth noting that the name &ldquo;Neuschwanstein,&rdquo; meaning &ldquo;New Swan Castle,&rdquo; is derived from the Knight of the Swan legend, which inspired an opera by Wagner.</div>
+      <div class="slash"><b>It is worth noting that</b> the name &ldquo;Neuschwanstein,&rdquo; / <b>meaning</b> &ldquo;New Swan Castle,&rdquo; / <b>is derived from</b> the Knight of the Swan legend, / <b>which</b> inspired an opera by Wagner.</div>
+      <div class="ktr">주목할 만한 점은 '노이슈반슈타인'이라는 이름이, / '새로운 백조의 성'을 뜻하는데, / '백조의 기사' 전설에서 유래했다는 것이다 / 그 전설은 바그너의 오페라에 영감을 주었다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; It is worth -ing/that</span> <span class="ge">&#9654; It is worth noting that</span> <span class="gp">&#9733; '~은 주목할 만하다'</span><br>
+        <span class="gi">&#9670; 분사구문(삽입)</span> <span class="ge">&#9654; meaning &ldquo;New Swan Castle&rdquo;</span> <span class="gp">&#9733; '~을 의미하면서'</span><br>
+        <span class="gi">&#9670; 계속적 관계대명사 which</span> <span class="ge">&#9654; legend, which inspired</span> <span class="gp">&#9733; 앞 명사 부연</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-6-3">
+    <div class="word"><span class="w">at the foot of</span><span class="pos">표현</span><span class="mean">~의 기슭에</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">take a rest</span><span class="pos">표현</span><span class="mean">휴식을 취하다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">open-air</span><span class="pos">adj.</span><span class="mean">야외의, 노천의</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">breathtaking</span><span class="pos">adj.</span><span class="mean">숨막히게 멋진</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">delightful</span><span class="pos">adj.</span><span class="mean">즐거운, 유쾌한</span><span class="deriv">delight (n.) 기쁨</span></div>
+    <div class="word"><span class="w">highlight</span><span class="pos">n.</span><span class="mean">가장 중요한[멋진] 부분</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">situated</span><span class="pos">adj.</span><span class="mean">위치한, 자리한</span><span class="deriv">situate (v.) 위치시키다</span></div>
+    <div class="word"><span class="w">magnificent</span><span class="pos">adj.</span><span class="mean">장엄한, 웅장한</span><span class="deriv">magnificence (n.) 장엄함</span></div>
+    <div class="word"><span class="w">inspire</span><span class="pos">v.</span><span class="mean">영감을 주다</span><span class="deriv">inspiration (n.) 영감</span></div>
+    <div class="word"><span class="w">depiction</span><span class="pos">n.</span><span class="mean">묘사</span><span class="deriv">depict (v.) 묘사하다</span></div>
+    <div class="word"><span class="w">celebrated</span><span class="pos">adj.</span><span class="mean">유명한, 저명한</span><span class="deriv">celebrate (v.) 기념하다</span></div>
+    <div class="word"><span class="w">it is worth -ing</span><span class="pos">표현</span><span class="mean">~할 가치가 있다</span><span class="deriv">worth (adj.) 가치가 있는</span></div>
+    <div class="word"><span class="w">legend</span><span class="pos">n.</span><span class="mean">전설</span><span class="deriv">legendary (adj.) 전설적인</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-6-4">
+    <div class="trbox">
+      독일 남부의 퓌센은 로맨틱 가도의 마지막 목적지다. 알프스 기슭에 자리한 매력적인 옛 마을로, 레흐(Lech)강이 그 사이를 곧장 가로질러 흐른다. 퓌센은 가도를 따라 여행한 뒤 휴식을 취하기에 완벽한 곳인데, 내가 노천 온천을 발견했을 때 한 일이 바로 그것이었다. 나를 둘러싼 숨막히게 아름다운 경치가 그 경험을 한층 더 즐겁게 만들었다. 그러나 퓌센의 진짜 하이라이트는 세계적으로 유명한 노이슈반슈타인 성이었다. 언덕 꼭대기에 자리한 이 성은 장엄한 경치를 선사한다. 이 성은 『잠자는 숲속의 공주』와 『신데렐라』 같은 애니메이션 속 성의 묘사에 영감을 주었다. 이 성은 저명한 작곡가 리하르트 바그너의 열렬한 후원자였던 루트비히 2세가 지었다. 주목할 만한 점은, '새로운 백조의 성'을 뜻하는 '노이슈반슈타인'이라는 이름이 '백조의 기사' 전설에서 유래했고, 그 전설이 바그너의 오페라에 영감을 주었다는 사실이다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-6-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">로맨틱 가도의 종착지 퓌센과 노이슈반슈타인 성의 매력·유래</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">알프스 기슭의 퓌센은 휴식하기 좋은 종착지이며, 그 하이라이트인 노이슈반슈타인 성은 동화 속 성의 모델이자 백조의 기사 전설에서 이름을 따온 명소다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; 로맨틱 가도의 마지막 목적지 퓌센 소개</div>
+      <div class="step"><b>체험</b> &middot; 알프스 기슭, 노천 온천에서의 휴식</div>
+      <div class="step"><b>전환</b> &middot; 진짜 하이라이트 = 노이슈반슈타인 성</div>
+      <div class="step"><b>유래</b> &middot; 동화 성의 모델, 루트비히 2세, 백조의 기사 전설</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-6-6">
+    <div class="bgbox">
+      <h4>노이슈반슈타인 성(Neuschwanstein)</h4>
+      19세기 후반 바이에른 왕 루트비히 2세가 알프스 기슭에 세운 성이다. 디즈니 신데렐라 성의 모델로 알려져 세계적으로 유명하다. 이름은 독일어로 '새로운 백조의 돌(성)'을 뜻한다.
+      <h4>루트비히 2세와 바그너</h4>
+      루트비히 2세는 작곡가 리하르트 바그너의 열렬한 후원자였다. 바그너의 오페라(특히 『로엔그린』의 '백조의 기사' 모티프)에서 영감을 받아 성의 이름과 장식을 구상했다.
+      <h4>'백조의 기사' 전설 (Knight of the Swan)</h4>
+      백조가 끄는 배를 타고 나타난 신비한 기사의 중세 전설이다. 바그너의 오페라 『로엔그린』의 바탕이 되었고, 성의 이름에도 반영되었다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-6-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p6q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q1',this)">① 알프스의 지형과 기후</div>
+      <div class="opt" data-correct="1" onclick="pick('p6q1',this)">② 종착지 퓌센과 노이슈반슈타인 성의 매력 및 유래</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q1',this)">③ 디즈니 애니메이션의 제작 기법</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q1',this)">④ 바그너 오페라의 음악적 특징</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q1',this)">⑤ 노천 온천의 건강 효과</div>
+      <div class="explain" id="p6q1-ex">▶ 퓌센 소개와 노이슈반슈타인 성의 매력·이름 유래가 중심이다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p6q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p6q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">However, the real ______ of Füssen was the world-famous Neuschwanstein Castle.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p6q2',this)">① <span class="en">problem</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p6q2',this)">② <span class="en">highlight</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p6q2',this)">③ <span class="en">mistake</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p6q2',this)">④ <span class="en">silence</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p6q2',this)">⑤ <span class="en">danger</span></div>
+      <div class="explain" id="p6q2-ex">▶ 가장 멋진 볼거리, 즉 highlight가 적절. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p6q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p6q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">①Situated on top of a hill, the castle ②provides magnificent views, and it ③has inspired castle depictions ④in animations ⑤<u>such</u> Sleeping Beauty and Cinderella.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p6q3',this)">① <span class="en">Situated</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p6q3',this)">② <span class="en">provides</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p6q3',this)">③ <span class="en">has inspired</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p6q3',this)">④ <span class="en">in</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p6q3',this)">⑤ <span class="en">such</span></div>
+      <div class="explain" id="p6q3-ex">▶ '~와 같은'의 예시는 such as이므로 such → such as. 정답 ⑤</div>
+      <button class="reset-btn" onclick="resetQ('p6q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p6q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q4',this)">① 퓌센은 로맨틱 가도의 마지막 목적지다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q4',this)">② 퓌센은 알프스 기슭에 있으며 레흐강이 흐른다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q4',this)">③ 노이슈반슈타인 성은 동화 속 성 묘사에 영감을 주었다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p6q4',this)">④ 성은 작곡가 바그너가 직접 지었다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q4',this)">⑤ 성 이름은 '백조의 기사' 전설에서 유래했다.</div>
+      <div class="explain" id="p6q4-ex">▶ 성은 바그너의 후원자였던 '루트비히 2세'가 지었다. 정답 ④</div>
+      <button class="reset-btn" onclick="resetQ('p6q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p6q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">However, the real highlight of Füssen was the world-famous Neuschwanstein Castle.</span><br>
+      (A) <span class="en">The castle was built by King Ludwig II, a great supporter of Richard Wagner.</span><br>
+      (B) <span class="en">Situated on top of a hill, it has inspired castle depictions in animations.</span><br>
+      (C) <span class="en">Its name, meaning &ldquo;New Swan Castle,&rdquo; comes from the Knight of the Swan legend.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p6q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p6q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p6q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p6q5-ex">▶ 성의 위치·영향(B) → 건립자 루트비히 2세(A) → 이름의 유래(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p6q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">Neuschwanstein Castle, ______(1)______ on top of a hill, has ______(2)______ castle depictions in animations like Sleeping Beauty.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p6w1')">모범답안 보기</button>
+      <div class="model-answer" id="p6w1">▶ (1) situated &nbsp;/&nbsp; (2) inspired</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 'Neuschwanstein'이라는 이름의 뜻과 유래를 우리말로 쓰시오.</div>
+      <div class="cond">조건: 이름의 뜻과 유래(전설)를 모두 포함하여 쓸 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p6w2')">모범답안 보기</button>
+      <div class="model-answer" id="p6w2">▶ '노이슈반슈타인'은 '새로운 백조의 성(New Swan Castle)'이라는 뜻이며, 바그너의 오페라에 영감을 준 '백조의 기사(Knight of the Swan)' 전설에서 유래했다.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-6 -->
+
+<!-- ===================== PASSAGE 7 ===================== -->
+<div class="passage-section" id="passage-7">
+  <div class="tabbar">
+    <button class="tab active" id="tab-7-1" onclick="selectTab(7,1)">전문</button>
+    <button class="tab" id="tab-7-2" onclick="selectTab(7,2)">문장분석</button>
+    <button class="tab" id="tab-7-3" onclick="selectTab(7,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-7-4" onclick="selectTab(7,4)">전문해석</button>
+    <button class="tab" id="tab-7-5" onclick="selectTab(7,5)">주제와 요지</button>
+    <button class="tab" id="tab-7-6" onclick="selectTab(7,6)">배경지식</button>
+    <button class="tab" id="tab-7-7" onclick="selectTab(7,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 4 · Passage 07</div>
+  <div class="phead">결론 &mdash; Conclusion</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-7-1">
+    <div class="fulltext">
+      <p>As we come to the end of our journey on the Romantic Road, I hope you&rsquo;ve enjoyed traveling with me. The Romantic Road offers a unique blend of history, culture, and outstanding natural beauty that will leave you with unforgettable memories, whatever the next stop of your travels may be. Remember, life is a journey, and every journey begins with a single step. Take that step today and consider exploring the Romantic Road!</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-7-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">As we come to the end of our journey on the Romantic Road, I hope you&rsquo;ve enjoyed traveling with me.</div>
+      <div class="slash"><b>As</b> we come to the end of our journey on the Romantic Road, / I hope (that) <b>you&rsquo;ve enjoyed</b> traveling with me.</div>
+      <div class="ktr">우리가 로맨틱 가도 여행의 끝에 다다르면서, / 나는 당신이 나와 함께 여행하는 것을 즐겼기를 바란다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 때 접속사 As</span> <span class="ge">&#9654; As we come to the end</span> <span class="gp">&#9733; '~하면서'</span><br>
+        <span class="gi">&#9670; 현재완료 + 동명사 목적어</span> <span class="ge">&#9654; have enjoyed traveling</span> <span class="gp">&#9733; enjoy + -ing</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">The Romantic Road offers a unique blend of history, culture, and outstanding natural beauty that will leave you with unforgettable memories, whatever the next stop of your travels may be.</div>
+      <div class="slash">The Romantic Road offers <b>a unique blend of</b> history, culture, and outstanding natural beauty / <b>that</b> will <b>leave you with</b> unforgettable memories, / <b>whatever</b> the next stop of your travels may be.</div>
+      <div class="ktr">로맨틱 가도는 역사, 문화, 그리고 빼어난 자연의 아름다움이 어우러진 독특한 조합을 제공한다 / 당신에게 잊지 못할 추억을 남겨 줄 / 당신의 다음 여행지가 어디이든.</div>
+      <div class="gram">
+        <span class="gi">&#9670; a blend of</span> <span class="ge">&#9654; a unique blend of A, B, and C</span> <span class="gp">&#9733; '~의 조합'</span><br>
+        <span class="gi">&#9670; 주격 관계대명사 that</span> <span class="ge">&#9654; beauty that will leave</span> <span class="gp">&#9733; leave A with B 'A에게 B를 남기다'</span><br>
+        <span class="gi">&#9670; 복합관계대명사(양보)</span> <span class="ge">&#9654; whatever ... may be</span> <span class="gp">&#9733; '무엇이/어디이든'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">Remember, life is a journey, and every journey begins with a single step.</div>
+      <div class="slash"><b>Remember</b>, / life is a journey, / <b>and</b> every journey <b>begins with</b> a single step.</div>
+      <div class="ktr">기억하라, / 인생은 여행이고, / 모든 여행은 한 걸음으로 시작된다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 명령문</span> <span class="ge">&#9654; Remember, ...</span> <span class="gp">&#9733; 청자에게 직접 권유</span><br>
+        <span class="gi">&#9670; begin with</span> <span class="ge">&#9654; begins with a single step</span> <span class="gp">&#9733; '~으로 시작하다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">Take that step today and consider exploring the Romantic Road!</div>
+      <div class="slash"><b>Take</b> that step today / <b>and consider</b> exploring the Romantic Road!</div>
+      <div class="ktr">오늘 그 한 걸음을 내디뎌라 / 그리고 로맨틱 가도를 탐험하는 것을 고려해 보라!</div>
+      <div class="gram">
+        <span class="gi">&#9670; 명령문 병렬</span> <span class="ge">&#9654; Take ... and consider ...</span> <span class="gp">&#9733; 동사원형 두 개</span><br>
+        <span class="gi">&#9670; consider + 동명사</span> <span class="ge">&#9654; consider exploring</span> <span class="gp">&#9733; consider는 -ing를 목적어로</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-7-3">
+    <div class="word"><span class="w">come to the end of</span><span class="pos">표현</span><span class="mean">~의 끝에 다다르다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">blend</span><span class="pos">n.</span><span class="mean">조합, 혼합</span><span class="deriv">blend (v.) 섞다</span></div>
+    <div class="word"><span class="w">outstanding</span><span class="pos">adj.</span><span class="mean">빼어난, 뛰어난</span><span class="deriv">stand out 두드러지다</span></div>
+    <div class="word"><span class="w">leave A with B</span><span class="pos">표현</span><span class="mean">A에게 B를 남기다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">unforgettable</span><span class="pos">adj.</span><span class="mean">잊지 못할</span><span class="deriv">forget (v.) 잊다</span></div>
+    <div class="word"><span class="w">whatever</span><span class="pos">대명사</span><span class="mean">무엇이[을] ~하든</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">begin with</span><span class="pos">표현</span><span class="mean">~으로 시작하다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">single</span><span class="pos">adj.</span><span class="mean">단 하나의</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">consider</span><span class="pos">v.</span><span class="mean">고려하다, 숙고하다</span><span class="deriv">consideration (n.) 고려</span></div>
+    <div class="word"><span class="w">explore</span><span class="pos">v.</span><span class="mean">탐험하다, 답사하다</span><span class="deriv">exploration (n.) 탐험</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-7-4">
+    <div class="trbox">
+      우리가 로맨틱 가도 여행의 끝에 다다르면서, 나는 당신이 나와 함께한 여행을 즐겼기를 바란다. 로맨틱 가도는 역사와 문화, 그리고 빼어난 자연의 아름다움이 어우러진 독특한 조합을 선사하며, 당신의 다음 여행지가 어디이든 잊지 못할 추억을 남겨 줄 것이다. 기억하라, 인생은 여행이며, 모든 여행은 단 한 걸음에서 시작된다. 오늘 그 한 걸음을 내딛고, 로맨틱 가도를 탐험하는 것을 고려해 보라!
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-7-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">로맨틱 가도 여행의 마무리와 탐험 권유</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">로맨틱 가도는 역사·문화·자연이 어우러져 잊지 못할 추억을 남기는 곳이며, 글쓴이는 '인생은 여행'이라는 말로 독자에게 직접 떠나 볼 것을 권한다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>마무리 인사</b> &middot; 함께한 여행을 즐겼기를 바람</div>
+      <div class="step"><b>요약</b> &middot; 역사·문화·자연이 어우러진 잊지 못할 추억</div>
+      <div class="step"><b>메시지</b> &middot; '인생은 여행, 모든 여행은 한 걸음에서'</div>
+      <div class="step"><b>권유</b> &middot; 오늘 첫걸음을 내디뎌 탐험해 보라</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-7-6">
+    <div class="bgbox">
+      <h4>여행기의 마무리(closing) 방식</h4>
+      여행기는 보통 독자에게 직접 말을 걸며 행동을 권하는 문장으로 끝맺는다. 본문도 명령문(Take that step, consider exploring)으로 독자의 실천을 유도한다.
+      <h4>"every journey begins with a single step"</h4>
+      노자(Lao Tzu)의 격언 "천 리 길도 한 걸음부터"와 통하는 표현이다. 큰 일도 작은 시작에서 비롯된다는 의미로, 독자에게 여행(혹은 도전)을 시작할 용기를 준다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-7-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p7q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q1',this)">① 여행 비용을 아끼는 방법</div>
+      <div class="opt" data-correct="1" onclick="pick('p7q1',this)">② 로맨틱 가도 여행의 마무리와 떠남에 대한 권유</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q1',this)">③ 자연 보호의 중요성</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q1',this)">④ 독일 역사의 주요 사건</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q1',this)">⑤ 효율적인 여행 일정 짜기</div>
+      <div class="explain" id="p7q1-ex">▶ 여행을 마무리하며 독자에게 직접 떠나 볼 것을 권하는 글이다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p7q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p7q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">Remember, life is a journey, and every journey ______ with a single step.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p7q2',this)">① <span class="en">ends</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p7q2',this)">② <span class="en">begins</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p7q2',this)">③ <span class="en">competes</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p7q2',this)">④ <span class="en">disagrees</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p7q2',this)">⑤ <span class="en">interferes</span></div>
+      <div class="explain" id="p7q2-ex">▶ '한 걸음으로 시작된다'는 격언이므로 begin with. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p7q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p7q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">①As we come to the end, I hope you&rsquo;ve enjoyed ②traveling with me; take that step today and ③consider ④<u>to explore</u> the Romantic Road, ⑤whatever your next stop may be.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p7q3',this)">① <span class="en">As</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p7q3',this)">② <span class="en">traveling</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p7q3',this)">③ <span class="en">consider</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p7q3',this)">④ <span class="en">to explore</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p7q3',this)">⑤ <span class="en">whatever</span></div>
+      <div class="explain" id="p7q3-ex">▶ consider는 동명사를 목적어로 취하므로 to explore → exploring. 정답 ④</div>
+      <button class="reset-btn" onclick="resetQ('p7q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p7q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q4',this)">① 글쓴이는 독자가 여행을 즐겼기를 바란다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q4',this)">② 로맨틱 가도는 역사·문화·자연이 어우러진 곳이다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q4',this)">③ 잊지 못할 추억을 남겨 줄 것이라고 말한다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p7q4',this)">④ 글쓴이는 여행을 미루라고 조언한다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q4',this)">⑤ '인생은 여행'이라는 말로 떠남을 권한다.</div>
+      <div class="explain" id="p7q4-ex">▶ 본문은 '오늘 그 걸음을 내디디라'며 떠남을 권한다. ④는 반대. 정답 ④</div>
+      <button class="reset-btn" onclick="resetQ('p7q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p7q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">As we come to the end of our journey, I hope you&rsquo;ve enjoyed traveling with me.</span><br>
+      (A) <span class="en">Remember, life is a journey, and every journey begins with a single step.</span><br>
+      (B) <span class="en">The Romantic Road offers a unique blend of history, culture, and natural beauty.</span><br>
+      (C) <span class="en">Take that step today and consider exploring the Romantic Road!</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p7q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p7q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p7q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p7q5-ex">▶ 가도의 매력 요약(B) → '인생은 여행' 메시지(A) → 떠남 권유(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p7q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">The Romantic Road offers a unique ______(1)______ of history, culture, and natural beauty that leaves visitors with ______(2)______ memories.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p7w1')">모범답안 보기</button>
+      <div class="model-answer" id="p7w1">▶ (1) blend &nbsp;/&nbsp; (2) unforgettable</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 글쓴이가 'life is a journey'라는 말을 통해 독자에게 전하려는 바를 우리말로 쓰시오.</div>
+      <div class="cond">조건: 본문의 마지막 권유와 연결하여 한 문장으로 쓸 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p7w2')">모범답안 보기</button>
+      <div class="model-answer" id="p7w2">▶ 모든 여행이 한 걸음에서 시작되듯, 망설이지 말고 오늘 당장 첫걸음을 내디뎌 로맨틱 가도 여행을 시작해 보라는 것이다.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-7 -->
+
+<!-- ===================== PASSAGE 8 ===================== -->
+<div class="passage-section" id="passage-8">
+  <div class="tabbar">
+    <button class="tab active" id="tab-8-1" onclick="selectTab(8,1)">전문</button>
+    <button class="tab" id="tab-8-2" onclick="selectTab(8,2)">문장분석</button>
+    <button class="tab" id="tab-8-3" onclick="selectTab(8,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-8-4" onclick="selectTab(8,4)">전문해석</button>
+    <button class="tab" id="tab-8-5" onclick="selectTab(8,5)">주제와 요지</button>
+    <button class="tab" id="tab-8-6" onclick="selectTab(8,6)">배경지식</button>
+    <button class="tab" id="tab-8-7" onclick="selectTab(8,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 4 · Passage 08 (추가 리딩)</div>
+  <div class="phead">Rural Adventures: The Rise and Impact of Agritourism</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-8-1">
+    <div class="fulltext">
+      <p>Agritourism is an increasingly popular form of travel that allows tourists to experience rural life, connect with nature, and learn about the agricultural industry. It provides tourists with an amazing experience and a fun educational opportunity they cannot have in cities. It also gives valuable insights into the history and culture of farming and the importance of sustainable agriculture. Most tourists spend time visiting farm stands, picking fruit, or feeding animals. Others may navigate a corn maze, stay on a farm, or help with farm chores. In addition to providing fun activities for tourists, agritourism has become a necessary means of survival for many small farms today. This is because agritourism activities can take place at times of the year when crops are not in season. By adding new business operations, farm operators are able to ensure a stable income regardless of the seasons. Some studies have found that agritourism operations also benefit the surrounding communities by attracting tourists to the area. The economic boost from increased traffic can be good for the entire rural community.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-8-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">Agritourism is an increasingly popular form of travel that allows tourists to experience rural life, connect with nature, and learn about the agricultural industry.</div>
+      <div class="slash">Agritourism is an increasingly popular form of travel / <b>that allows</b> tourists <b>to experience</b> rural life, / connect with nature, / and learn about the agricultural industry.</div>
+      <div class="ktr">농촌 관광은 점점 더 인기를 얻고 있는 여행의 한 형태다 / 관광객이 농촌 생활을 경험하게 해 주는 / 자연과 교감하고 / 농업에 대해 배우도록.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 주격 관계대명사 that</span> <span class="ge">&#9654; travel that allows</span> <span class="gp">&#9733; 선행사 travel 수식</span><br>
+        <span class="gi">&#9670; allow O to do / 병렬</span> <span class="ge">&#9654; to experience, connect, and learn</span> <span class="gp">&#9733; to부정사 세 개 병렬</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">It provides tourists with an amazing experience and a fun educational opportunity they cannot have in cities.</div>
+      <div class="slash">It <b>provides</b> tourists <b>with</b> an amazing experience and a fun educational opportunity / (that) they cannot have in cities.</div>
+      <div class="ktr">그것은 관광객에게 놀라운 경험과 재미있는 교육적 기회를 제공한다 / 그들이 도시에서는 가질 수 없는.</div>
+      <div class="gram">
+        <span class="gi">&#9670; provide A with B</span> <span class="ge">&#9654; provides tourists with ...</span> <span class="gp">&#9733; 'A에게 B를 제공하다'</span><br>
+        <span class="gi">&#9670; 목적격 관계대명사 생략</span> <span class="ge">&#9654; opportunity (that) they cannot have</span> <span class="gp">&#9733; opportunity 뒤 that 생략</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">It also gives valuable insights into the history and culture of farming and the importance of sustainable agriculture.</div>
+      <div class="slash">It also <b>gives valuable insights into</b> the history and culture of farming / and the importance of sustainable agriculture.</div>
+      <div class="ktr">그것은 또한 농업의 역사와 문화에 대한 귀중한 통찰을 제공한다 / 그리고 지속 가능한 농업의 중요성에 대한.</div>
+      <div class="gram">
+        <span class="gi">&#9670; insight into</span> <span class="ge">&#9654; insights into the history</span> <span class="gp">&#9733; '~에 대한 통찰'</span><br>
+        <span class="gi">&#9670; 명사구 병렬</span> <span class="ge">&#9654; the history ... and the importance ...</span> <span class="gp">&#9733; into의 목적어 두 개</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">Most tourists spend time visiting farm stands, picking fruit, or feeding animals.</div>
+      <div class="slash">Most tourists <b>spend time</b> <b>visiting</b> farm stands, / picking fruit, / or feeding animals.</div>
+      <div class="ktr">대부분의 관광객은 농산물 판매대를 방문하거나, / 과일을 따거나, / 동물에게 먹이를 주며 시간을 보낸다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; spend 시간 -ing</span> <span class="ge">&#9654; spend time visiting</span> <span class="gp">&#9733; '~하며 시간을 보내다'</span><br>
+        <span class="gi">&#9670; 동명사 병렬</span> <span class="ge">&#9654; visiting, picking, or feeding</span> <span class="gp">&#9733; -ing 세 개 병렬</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">Others may navigate a corn maze, stay on a farm, or help with farm chores.</div>
+      <div class="slash"><b>Others</b> may navigate a corn maze, / stay on a farm, / or <b>help with</b> farm chores.</div>
+      <div class="ktr">다른 이들은 옥수수 미로를 헤쳐 나가거나, / 농장에 머물거나, / 농장 일을 도울 수도 있다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; Others (부정대명사)</span> <span class="ge">&#9654; Others may ...</span> <span class="gp">&#9733; 앞 Most tourists와 대비</span><br>
+        <span class="gi">&#9670; 동사원형 병렬</span> <span class="ge">&#9654; navigate, stay, or help</span> <span class="gp">&#9733; may 뒤 원형 세 개</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">In addition to providing fun activities for tourists, agritourism has become a necessary means of survival for many small farms today.</div>
+      <div class="slash"><b>In addition to providing</b> fun activities for tourists, / agritourism <b>has become</b> a necessary <b>means of survival</b> / for many small farms today.</div>
+      <div class="ktr">관광객에게 재미있는 활동을 제공하는 것에 더하여, / 농촌 관광은 필수적인 생존 수단이 되었다 / 오늘날 많은 소규모 농장에게.</div>
+      <div class="gram">
+        <span class="gi">&#9670; in addition to + 동명사</span> <span class="ge">&#9654; In addition to providing</span> <span class="gp">&#9733; to는 전치사 → -ing</span><br>
+        <span class="gi">&#9670; 현재완료(결과)</span> <span class="ge">&#9654; has become</span> <span class="gp">&#9733; '~이 되었다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">This is because agritourism activities can take place at times of the year when crops are not in season.</div>
+      <div class="slash"><b>This is because</b> agritourism activities can <b>take place</b> / at times of the year / <b>when</b> crops are not <b>in season</b>.</div>
+      <div class="ktr">이는 농촌 관광 활동이 일어날 수 있기 때문이다 / 한 해의 시기에 / 작물이 제철이 아닌.</div>
+      <div class="gram">
+        <span class="gi">&#9670; This is because</span> <span class="ge">&#9654; This is because ...</span> <span class="gp">&#9733; '이는 ~때문이다'(원인)</span><br>
+        <span class="gi">&#9670; 관계부사 when</span> <span class="ge">&#9654; times ... when crops</span> <span class="gp">&#9733; 선행사 times(때) 수식</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">8</span>
+      <div class="ebox">By adding new business operations, farm operators are able to ensure a stable income regardless of the seasons.</div>
+      <div class="slash"><b>By adding</b> new business operations, / farm operators <b>are able to ensure</b> a stable income / <b>regardless of</b> the seasons.</div>
+      <div class="ktr">새로운 사업 운영을 추가함으로써, / 농장 운영자들은 안정적인 수입을 확보할 수 있다 / 계절과 상관없이.</div>
+      <div class="gram">
+        <span class="gi">&#9670; By + 동명사(수단)</span> <span class="ge">&#9654; By adding</span> <span class="gp">&#9733; '~함으로써'</span><br>
+        <span class="gi">&#9670; regardless of</span> <span class="ge">&#9654; regardless of the seasons</span> <span class="gp">&#9733; '~와 상관없이'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">9</span>
+      <div class="ebox">Some studies have found that agritourism operations also benefit the surrounding communities by attracting tourists to the area.</div>
+      <div class="slash">Some studies <b>have found</b> <b>that</b> agritourism operations also <b>benefit</b> the surrounding communities / <b>by attracting</b> tourists to the area.</div>
+      <div class="ktr">일부 연구는 발견했다 / 농촌 관광 운영이 주변 지역 사회에도 이익을 준다는 것을 / 그 지역으로 관광객을 끌어들임으로써.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 현재완료 + that절</span> <span class="ge">&#9654; have found that ...</span> <span class="gp">&#9733; 목적어 명사절</span><br>
+        <span class="gi">&#9670; by + 동명사</span> <span class="ge">&#9654; by attracting tourists</span> <span class="gp">&#9733; '~함으로써'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">10</span>
+      <div class="ebox">The economic boost from increased traffic can be good for the entire rural community.</div>
+      <div class="slash">The economic boost / <b>from increased traffic</b> / can be good / for the entire rural community.</div>
+      <div class="ktr">경제적 활성화는 / 늘어난 방문객으로 인한 / 좋을 수 있다 / 농촌 지역 사회 전체에.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 과거분사 수식</span> <span class="ge">&#9654; increased traffic</span> <span class="gp">&#9733; '늘어난 통행/방문'</span><br>
+        <span class="gi">&#9670; 명사 boost</span> <span class="ge">&#9654; economic boost</span> <span class="gp">&#9733; '경제적 활성화/촉진'</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-8-3">
+    <div class="word"><span class="w">agritourism</span><span class="pos">n.</span><span class="mean">농촌 관광, 농업 관광</span><span class="deriv">agriculture + tourism</span></div>
+    <div class="word"><span class="w">increasingly</span><span class="pos">adv.</span><span class="mean">점점 더</span><span class="deriv">increase (v.) 증가하다</span></div>
+    <div class="word"><span class="w">rural</span><span class="pos">adj.</span><span class="mean">시골의, 농촌의</span><span class="deriv">(↔ urban 도시의)</span></div>
+    <div class="word"><span class="w">agricultural</span><span class="pos">adj.</span><span class="mean">농업의</span><span class="deriv">agriculture (n.) 농업</span></div>
+    <div class="word"><span class="w">insight</span><span class="pos">n.</span><span class="mean">통찰, 이해</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">sustainable</span><span class="pos">adj.</span><span class="mean">지속 가능한</span><span class="deriv">sustain (v.) 유지하다</span></div>
+    <div class="word"><span class="w">chore</span><span class="pos">n.</span><span class="mean">(일상적인) 잡일, 허드렛일</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">means</span><span class="pos">n.</span><span class="mean">수단, 방법</span><span class="deriv">(단·복수 동형)</span></div>
+    <div class="word"><span class="w">take place</span><span class="pos">표현</span><span class="mean">일어나다, 개최되다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">in season</span><span class="pos">표현</span><span class="mean">제철인</span><span class="deriv">(↔ out of season)</span></div>
+    <div class="word"><span class="w">regardless of</span><span class="pos">표현</span><span class="mean">~와 상관없이</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">benefit</span><span class="pos">v.</span><span class="mean">~에게 이익을 주다</span><span class="deriv">beneficial (adj.) 유익한</span></div>
+    <div class="word"><span class="w">boost</span><span class="pos">n.</span><span class="mean">활성화, 증대, 촉진</span><span class="deriv">boost (v.) 끌어올리다</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-8-4">
+    <div class="trbox">
+      농촌 관광(agritourism)은 점점 더 인기를 얻고 있는 여행의 한 형태로, 관광객이 농촌 생활을 경험하고, 자연과 교감하며, 농업에 대해 배울 수 있게 해 준다. 그것은 관광객에게 도시에서는 누릴 수 없는 놀라운 경험과 재미있는 교육적 기회를 제공한다. 또한 농업의 역사와 문화, 그리고 지속 가능한 농업의 중요성에 대한 귀중한 통찰을 제공한다. 대부분의 관광객은 농산물 판매대를 둘러보거나, 과일을 따거나, 동물에게 먹이를 주며 시간을 보낸다. 어떤 이들은 옥수수 미로를 헤쳐 나가거나, 농장에 머물거나, 농장 일을 돕기도 한다. 관광객에게 즐길 거리를 제공하는 것에 더해, 농촌 관광은 오늘날 많은 소규모 농장에게 필수적인 생존 수단이 되었다. 이는 농촌 관광 활동이 작물이 제철이 아닌 시기에도 이루어질 수 있기 때문이다. 새로운 사업 운영을 추가함으로써, 농장 운영자들은 계절과 상관없이 안정적인 수입을 확보할 수 있다. 일부 연구에 따르면, 농촌 관광 운영은 그 지역으로 관광객을 끌어들임으로써 주변 지역 사회에도 이익을 준다. 늘어난 방문객으로 인한 경제적 활성화는 농촌 지역 사회 전체에 이로울 수 있다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-8-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">농촌 관광(agritourism)의 인기 상승과 그 경제적·사회적 영향</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">농촌 관광은 관광객에게 교육적 경험을 주는 동시에, 비수기에도 수입을 보장해 소규모 농장의 생존 수단이 되고 주변 지역 경제에도 이익을 준다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>정의</b> &middot; 농촌 관광이란? — 농촌 생활·자연·농업 경험</div>
+      <div class="step"><b>관광객 측면</b> &middot; 도시에서 못 얻는 경험·교육, 다양한 활동</div>
+      <div class="step"><b>농장 측면</b> &middot; 비수기 수입원 → 소규모 농장의 생존 수단</div>
+      <div class="step"><b>지역 측면</b> &middot; 관광객 유입 → 지역 사회 경제 활성화</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-8-6">
+    <div class="bgbox">
+      <h4>농촌 관광(Agritourism)</h4>
+      'agriculture(농업)'와 'tourism(관광)'을 합친 말로, 농장·목장 등에서 농촌 생활을 직접 체험하는 여행을 뜻한다. 과일 따기, 동물 먹이 주기, 농장 체류 등이 대표 활동이다.
+      <h4>왜 소규모 농장의 생존 수단인가</h4>
+      작물 수확은 계절을 타지만, 관광 수입은 비수기에도 발생할 수 있다. 농장 운영자는 관광 사업을 더해 계절과 무관하게 안정적인 수입을 얻는다.
+      <h4>지속 가능한 농업(sustainable agriculture)</h4>
+      환경을 해치지 않고 장기간 유지할 수 있는 농업 방식이다. 농촌 관광은 방문객에게 이런 농업의 가치를 알리는 교육적 역할도 한다.
+      <h4>지역 경제 파급 효과</h4>
+      관광객이 늘면 식당·숙박·상점 등 주변 산업도 함께 활기를 띤다. 본문은 이를 'economic boost(경제적 활성화)'로 표현한다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-8-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p8q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q1',this)">① 도시 관광의 다양한 매력</div>
+      <div class="opt" data-correct="1" onclick="pick('p8q1',this)">② 농촌 관광의 가치와 농장·지역에 미치는 긍정적 영향</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q1',this)">③ 옥수수 미로를 만드는 방법</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q1',this)">④ 계절별 농작물 수확 시기</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q1',this)">⑤ 대규모 농장의 경영 전략</div>
+      <div class="explain" id="p8q1-ex">▶ 관광객·농장·지역사회에 주는 농촌 관광의 이점이 중심이다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p8q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p8q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">By adding new business operations, farm operators can ensure a stable income ______ the seasons.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p8q2',this)">① <span class="en">because of</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p8q2',this)">② <span class="en">regardless of</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p8q2',this)">③ <span class="en">instead of</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p8q2',this)">④ <span class="en">in honor of</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p8q2',this)">⑤ <span class="en">in charge of</span></div>
+      <div class="explain" id="p8q2-ex">▶ 계절과 '상관없이' 안정적 수입을 얻는다는 흐름이므로 regardless of. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p8q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p8q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">In addition to ①<u>provide</u> fun activities, agritourism has ②become a means of survival, ③because activities can take place ④when crops are not ⑤in season.</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p8q3',this)">① <span class="en">provide</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p8q3',this)">② <span class="en">become</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p8q3',this)">③ <span class="en">because</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p8q3',this)">④ <span class="en">when</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p8q3',this)">⑤ <span class="en">in season</span></div>
+      <div class="explain" id="p8q3-ex">▶ in addition to의 to는 전치사이므로 뒤에 동명사. provide → providing. 정답 ①</div>
+      <button class="reset-btn" onclick="resetQ('p8q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p8q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q4',this)">① 농촌 관광은 도시에서 못 얻는 경험을 준다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q4',this)">② 관광객은 과일 따기, 동물 먹이 주기 등을 한다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p8q4',this)">③ 농촌 관광은 작물이 제철일 때만 가능하다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q4',this)">④ 소규모 농장의 생존 수단이 되었다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q4',this)">⑤ 주변 지역 사회에도 경제적 이익을 준다.</div>
+      <div class="explain" id="p8q4-ex">▶ 본문은 작물이 '제철이 아닌' 시기에도 활동이 가능하다고 했다. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p8q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p8q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">In addition to fun activities, agritourism has become a means of survival for many small farms.</span><br>
+      (A) <span class="en">By adding new business operations, operators can ensure a stable income.</span><br>
+      (B) <span class="en">This is because agritourism can take place when crops are not in season.</span><br>
+      (C) <span class="en">Some studies have found it also benefits the surrounding communities.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p8q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p8q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p8q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p8q5-ex">▶ 생존 수단인 이유(B) → 수입 확보 방법(A) → 지역사회 이익까지 확장(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p8q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">Agritourism gives tourists a fun ______(1)______ opportunity and has become a means of ______(2)______ for many small farms.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p8w1')">모범답안 보기</button>
+      <div class="model-answer" id="p8w1">▶ (1) educational &nbsp;/&nbsp; (2) survival</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 농촌 관광이 많은 소규모 농장의 '생존 수단'이 될 수 있는 이유를 우리말로 쓰시오.</div>
+      <div class="cond">조건: 본문 내용을 근거로 한 문장으로 쓸 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p8w2')">모범답안 보기</button>
+      <div class="model-answer" id="p8w2">▶ 농촌 관광 활동은 작물이 제철이 아닌 시기에도 이루어질 수 있어, 농장 운영자가 계절과 상관없이 안정적인 수입을 확보할 수 있기 때문이다.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-8 -->
+
+</div><!-- /main -->
+</body>
+</html>
